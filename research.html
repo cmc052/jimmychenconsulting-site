@@ -1,26 +1,25 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Instagram Engagement Research — Jimmy Chen Consulting</title>
-  <meta name="description" content="Original quantitative analysis of what drives Instagram engagement for a leading yogurt brand in 2025. Post-level data, OLS regression, actionable findings." />
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E4YQM0SHQY"></script>
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Instagram Engagement Research — Jimmy Chen Consulting</title>
+<meta content="Original quantitative analysis of what drives Instagram engagement for a leading yogurt brand in 2025. Post-level data, OLS regression, actionable findings." name="description"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E4YQM0SHQY"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-E4YQM0SHQY');
   </script>
-
-  <style>
+<style>
     /* ── EXACT TOKENS FROM index.html ───────────────────── */
     :root {
       --bg:       #ffffff;
@@ -341,332 +340,248 @@
       .finding-card { grid-template-columns: 1fr; }
       .finding-num { width: 28px; height: 28px; font-size: 11px; }
     }
-  </style>
+  
+/* Navigation consistency with the refined homepage */
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.nav-links a { margin-left: 0; white-space: nowrap; }
+.social-link { color: #334155; }
+.report-contact h3 { margin: 0 0 12px; }
+.report-contact p { color: var(--muted); line-height: 1.7; }
+@media(max-width:940px) { .nav { height: auto; min-height: 84px; padding: 12px 0; gap: 16px; } .nav-links { flex-wrap: wrap; gap: 9px 16px; justify-content: flex-end; } .nav-links a { font-size: 13px; } .site-logo { max-width: 180px; height: auto; max-height: 64px; } }
+@media(max-width:680px) { .nav { flex-direction: column; align-items: flex-start; } .nav-links { justify-content: flex-start; } .hero { padding: 65px 0 52px; } }
+@media(prefers-reduced-motion:reduce) { .finding-card { opacity:1; transform:none; transition:none; } }
+</style>
 </head>
 <body>
-
 <!-- HEADER — identical structure to index.html -->
 <header>
-  <div class="container nav">
-    <div class="logo">
-      <a href="index.html">
-        <img src="images/JCC_logo.png" class="site-logo" alt="Jimmy Chen Consulting logo">
-      </a>
-    </div>
-    <div class="nav-links">
-      <a href="index.html#services">Services</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#credentials">Credentials</a>
-      <a href="index.html#about">About</a>
-      <a href="research.html" class="active">Research</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="https://www.linkedin.com/in/chun-miin-jimmy-chen-91302421/"
-         target="_blank" rel="noopener" aria-label="LinkedIn profile"
-         style="margin-left: 20px;">
-        <i class="fa-brands fa-linkedin"></i>
-      </a>
-    </div>
-  </div>
+<div class="container nav">
+<div class="logo">
+<a href="index.html">
+<img alt="Jimmy Chen Consulting logo" class="site-logo" src="images/JCC_logo.png"/>
+</a>
+</div>
+<div class="nav-links"><a href="index.html#services">Services</a><a href="index.html#experience">Selected Work</a><a href="index.html#process">How I Work</a><a href="index.html#about">About</a><a class="active" href="research.html">Research</a><a href="index.html#contact">Contact</a><a aria-label="LinkedIn profile" class="social-link" href="https://www.linkedin.com/in/chun-miin-jimmy-chen-91302421/" rel="noopener" target="_blank"><i class="fa-brands fa-linkedin"></i></a></div>
+</div>
 </header>
-
 <main>
-
-  <!-- HERO -->
-  <section class="hero container">
-    <div class="pill">Brand Case Study &mdash; 2025</div>
-    <h1>What actually drives engagement for a leading yogurt brand on Instagram?</h1>
-    <p>
+<!-- HERO -->
+<section class="hero container">
+<div class="pill">Brand Case Study — 2025</div>
+<h1>What actually drives engagement for a leading yogurt brand on Instagram?</h1>
+<p>
       A post-level quantitative analysis of 118 organic posts from a leading U.S. yogurt brand,
       using OLS regression and text-derived content indicators to identify what content
       characteristics are statistically associated with higher likes and comments.
     </p>
-    <a href="#report" class="btn-primary">Request the full brand report</a>
-
-    <div style="margin-top: 56px;">
-      <div class="stat-strip">
-        <div class="stat-card">
-          <div class="stat-n">118</div>
-          <div class="stat-l">organic posts analyzed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-n">12</div>
-          <div class="stat-l">months of 2025 data</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-n">268K</div>
-          <div class="stat-l">brand followers</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-n">R&#178;&nbsp;0.61</div>
-          <div class="stat-l">likes model fit</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-n">9</div>
-          <div class="stat-l">content predictors tested</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KEY FINDINGS -->
-  <section id="findings" style="background: var(--card); padding: 80px 0;">
-    <div class="container">
-      <h2 class="section-title">Key Findings</h2>
-      <p class="section-subtitle">
-        All findings are drawn from a single brand&#8217;s statistically significant regression results.
+<a class="btn-primary" href="#report">Request the full brand report</a>
+<div style="margin-top: 56px;">
+<div class="stat-strip">
+<div class="stat-card">
+<div class="stat-n">118</div>
+<div class="stat-l">organic posts analyzed</div>
+</div>
+<div class="stat-card">
+<div class="stat-n">12</div>
+<div class="stat-l">months of 2025 data</div>
+</div>
+<div class="stat-card">
+<div class="stat-n">268K</div>
+<div class="stat-l">brand followers</div>
+</div>
+<div class="stat-card">
+<div class="stat-n">R² 0.61</div>
+<div class="stat-l">likes model fit</div>
+</div>
+<div class="stat-card">
+<div class="stat-n">9</div>
+<div class="stat-l">content predictors tested</div>
+</div>
+</div>
+</div>
+</section>
+<!-- KEY FINDINGS -->
+<section id="findings" style="background: var(--card); padding: 80px 0;">
+<div class="container">
+<h2 class="section-title">Key Findings</h2>
+<p class="section-subtitle">
+        All findings are drawn from a single brand’s statistically significant regression results.
         Effect sizes are approximate percentage changes relative to the baseline,
         back-transformed from the log scale. The brand is not identified in this public summary.
       </p>
-
-      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto;">
-
-        <div class="finding-card">
-          <div class="finding-num">01</div>
-          <div>
-            <h3>Collaboration posts are the single largest engagement driver — by a wide margin</h3>
-            <p>Posts featuring an external collaborator — a creator, brand partner, or co-promoter — dramatically
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto;">
+<div class="finding-card">
+<div class="finding-num">01</div>
+<div>
+<h3>Collaboration posts are the single largest engagement driver — by a wide margin</h3>
+<p>Posts featuring an external collaborator — a creator, brand partner, or co-promoter — dramatically
             outperformed solo brand content on both engagement dimensions. The effect was statistically significant
             at the 1% level and dwarfed every other content variable in the model.</p>
-            <div class="badge-row">
-              <span class="badge badge-pos">+369% more likes (p &lt; 0.001)</span>
-              <span class="badge badge-pos">+76% more comments (p &lt; 0.05)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="finding-card">
-          <div class="finding-num">02</div>
-          <div>
-            <h3>Seasonal and limited-edition content consistently outperforms evergreen posts</h3>
-            <p>Posts referencing seasonal themes or limited-edition products generated a reliable lift on both
+<div class="badge-row">
+<span class="badge badge-pos">+369% more likes (p &lt; 0.001)</span>
+<span class="badge badge-pos">+76% more comments (p &lt; 0.05)</span>
+</div>
+</div>
+</div>
+<div class="finding-card">
+<div class="finding-num">02</div>
+<div>
+<h3>Seasonal and limited-edition content consistently outperforms evergreen posts</h3>
+<p>Posts referencing seasonal themes or limited-edition products generated a reliable lift on both
             likes and comments, independent of whether the post also featured a collaborator or new product
             announcement. The effect held after controlling for calendar month, ruling out simple timing effects.</p>
-            <div class="badge-row">
-              <span class="badge badge-pos">+51% more likes (p &lt; 0.05)</span>
-              <span class="badge badge-pos">+44% more comments (p &lt; 0.05)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="finding-card">
-          <div class="finding-num">03</div>
-          <div>
-            <h3>Static images outperform video for likes — despite video dominating the posting mix</h3>
-            <p>One of the most counterintuitive findings: static image posts generated substantially more likes
+<div class="badge-row">
+<span class="badge badge-pos">+51% more likes (p &lt; 0.05)</span>
+<span class="badge badge-pos">+44% more comments (p &lt; 0.05)</span>
+</div>
+</div>
+</div>
+<div class="finding-card">
+<div class="finding-num">03</div>
+<div>
+<h3>Static images outperform video for likes — despite video dominating the posting mix</h3>
+<p>One of the most counterintuitive findings: static image posts generated substantially more likes
             than video posts at the 1% significance level, even though video accounted for the majority of
             content published. Format strategy appears misaligned with format performance for at least one
             major brand in this category.</p>
-            <div class="badge-row">
-              <span class="badge badge-pos">+354% more likes vs. video (p &lt; 0.001)</span>
-              <span class="badge badge-neu">Effect specific to likes; comments gap not significant</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="finding-card">
-          <div class="finding-num">04</div>
-          <div>
-            <h3>A brand's core identity theme may be working against it on Instagram</h3>
-            <p>For one brand in the study, posts centered on the theme most associated with its brand
+<div class="badge-row">
+<span class="badge badge-pos">+354% more likes vs. video (p &lt; 0.001)</span>
+<span class="badge badge-neu">Effect specific to likes; comments gap not significant</span>
+</div>
+</div>
+</div>
+<div class="finding-card">
+<div class="finding-num">04</div>
+<div>
+<h3>A brand's core identity theme may be working against it on Instagram</h3>
+<p>For one brand in the study, posts centered on the theme most associated with its brand
             positioning significantly underperformed on both likes and comments. The effect was robust,
             statistically significant at the 1% level, and held after controlling for all other content
             variables. This does not mean the brand should abandon its identity — but it does suggest
             the current execution of that theme on Instagram is not connecting with the audience as intended.</p>
-            <div class="badge-row">
-              <span class="badge badge-neg">&minus;41% likes (p &lt; 0.01)</span>
-              <span class="badge badge-neg">&minus;42% comments (p &lt; 0.01)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="finding-card">
-          <div class="finding-num">05</div>
-          <div>
-            <h3>New product launches generate a significant lift in likes</h3>
-            <p>Posts explicitly announcing a new product were associated with substantially more likes
+<div class="badge-row">
+<span class="badge badge-neg">−41% likes (p &lt; 0.01)</span>
+<span class="badge badge-neg">−42% comments (p &lt; 0.01)</span>
+</div>
+</div>
+</div>
+<div class="finding-card">
+<div class="finding-num">05</div>
+<div>
+<h3>New product launches generate a significant lift in likes</h3>
+<p>Posts explicitly announcing a new product were associated with substantially more likes
             than standard content, significant at the 5% level. The corresponding effect on comments
             did not reach significance, suggesting that novelty reliably attracts passive appreciation
             more than it sparks conversation. Launch posts that pair the announcement with a direct
             question or invitation to respond may be better positioned to lift both dimensions.</p>
-            <div class="badge-row">
-              <span class="badge badge-pos">+86% more likes (p &lt; 0.05)</span>
-              <span class="badge badge-neu">Comments effect directional but not significant</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODOLOGY -->
-  <section id="methodology" class="container">
-    <h2 class="section-title">Methodology</h2>
-    <p class="section-subtitle">
+<div class="badge-row">
+<span class="badge badge-pos">+86% more likes (p &lt; 0.05)</span>
+<span class="badge badge-neu">Comments effect directional but not significant</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- METHODOLOGY -->
+<section class="container" id="methodology">
+<h2 class="section-title">Methodology</h2>
+<p class="section-subtitle">
       This research applies quantitative methods from business analytics to a domain
       where most analysis stays qualitative.
     </p>
-
-    <div class="method-grid">
-      <div class="method-card">
-        <div class="method-icon">
-          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 4 4 4-4"/></svg>
-        </div>
-        <h3>Post-level data collection</h3>
-        <p>Each post manually observed and coded across 17 variables including content type,
+<div class="method-grid">
+<div class="method-card">
+<div class="method-icon">
+<svg viewbox="0 0 24 24"><path d="M3 3v18h18"></path><path d="m7 16 4-4 4 4 4-4"></path></svg>
+</div>
+<h3>Post-level data collection</h3>
+<p>Each post manually observed and coded across 17 variables including content type,
         visual elements, caption characteristics, and engagement outcomes across a full calendar year.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        </div>
-        <h3>Text-derived content indicators</h3>
-        <p>Caption and visual scene text parsed into structured binary indicators, enabling
+</div>
+<div class="method-card">
+<div class="method-icon">
+<svg viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg>
+</div>
+<h3>Text-derived content indicators</h3>
+<p>Caption and visual scene text parsed into structured binary indicators, enabling
         content themes to be tested as quantitative predictors alongside manually coded variables.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        </div>
-        <h3>Month fixed effects</h3>
-        <p>Seasonal variation and audience growth effects absorbed via month dummy variables,
+</div>
+<div class="method-card">
+<div class="method-icon">
+<svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+</div>
+<h3>Month fixed effects</h3>
+<p>Seasonal variation and audience growth effects absorbed via month dummy variables,
         isolating content-driven engagement from calendar timing confounds.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-icon">
-          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
-        </div>
-        <h3>OLS regression, log-transformed outcomes</h3>
-        <p>Standard regression approach for count data with right-skewed distributions.
+</div>
+<div class="method-card">
+<div class="method-icon">
+<svg viewbox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"></path></svg>
+</div>
+<h3>OLS regression, log-transformed outcomes</h3>
+<p>Standard regression approach for count data with right-skewed distributions.
         Marginal effects back-transformed into percentage changes for direct interpretability.</p>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top: 24px; background: var(--card);">
-      <div class="pill">Methodology Note</div>
-      <p style="margin: 0; font-size: 14px; color: var(--muted); line-height: 1.65;">
+</div>
+</div>
+<div class="card" style="margin-top: 24px; background: var(--card);">
+<div class="pill">Methodology Note</div>
+<p style="margin: 0; font-size: 14px; color: var(--muted); line-height: 1.65;">
         Data collected via direct observation of public Instagram profiles (January through December 2025).
         All findings are original analysis by Jimmy Chen Consulting. No post content, images, or captions
         reproduced. Based on independent analysis of publicly available data. Jimmy Chen Consulting is not
         affiliated with, endorsed by, or sponsored by the brand analyzed herein.
       </p>
-    </div>
-  </section>
-
-  <!-- LEAD CAPTURE -->
-  <section id="report" style="background: var(--card); padding: 80px 0;">
-    <div class="container">
-      <h2 class="section-title">Get the Full Brand Report</h2>
-      <p class="section-subtitle">
+</div>
+</section>
+<!-- LEAD CAPTURE -->
+<section id="report" style="background: var(--card); padding: 80px 0;">
+<div class="container">
+<h2 class="section-title">Get the Full Brand Report</h2>
+<p class="section-subtitle">
         The complete analysis covers one brand in full detail: regression results, confidence intervals,
         residual diagnostics, and prioritized strategic recommendations.
       </p>
-
-      <div class="lead-wrap">
-        <div class="lead-copy">
-          <div class="pill">What is included</div>
-          <h3>Brand-specific findings, not category averages</h3>
-          <p>
+<div class="lead-wrap">
+<div class="lead-copy">
+<div class="pill">What is included</div>
+<h3>Brand-specific findings, not category averages</h3>
+<p>
             The public summary above presents anonymized, category-level insights.
             The full report is prepared for a specific brand and includes findings
             directly relevant to that brand's content mix, audience, and competitive context.
           </p>
-          <ul>
-            <li>Complete coefficient tables with standard errors and p-values</li>
-            <li>95% confidence intervals on all marginal effects</li>
-            <li>Format-by-format engagement breakdown</li>
-            <li>Month-level fixed effect estimates</li>
-            <li>Prioritized content recommendations tied directly to findings</li>
-            <li>Methodology note suitable for internal presentation</li>
-          </ul>
-        </div>
-
-        <div class="lead-form">
-          <form id="reportForm">
-            <div class="form-group">
-              <label for="fname">Your name</label>
-              <input type="text" id="fname" name="name" placeholder="Jane Smith" required>
-            </div>
-            <div class="form-group">
-              <label for="femail">Work email</label>
-              <input type="email" id="femail" name="email" placeholder="jane@yourbrand.com" required>
-            </div>
-            <div class="form-group">
-              <label for="fcompany">Company</label>
-              <input type="text" id="fcompany" name="company" placeholder="Your company" required>
-            </div>
-            <div class="form-group">
-              <label for="frole">Your role</label>
-              <select id="frole" name="role" required>
-                <option value="" disabled selected>Select your role</option>
-                <option>Brand Manager</option>
-                <option>Marketing Director / VP</option>
-                <option>Content Strategist</option>
-                <option>Social Media Manager</option>
-                <option>CMO</option>
-                <option>Agency / Consultant</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <button type="submit" class="form-submit">Request the full report &rarr;</button>
-            <p class="form-note">
-              Your information will not be shared. You will receive one email with the
-              report and a brief follow-up from Jimmy Chen Consulting.
-            </p>
-          </form>
-          <div class="form-success" id="formSuccess">
-            <strong style="display:block; margin-bottom:8px;">Request received.</strong>
-            You will hear from us within one business day. Thank you for your interest.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<ul>
+<li>Complete coefficient tables with standard errors and p-values</li>
+<li>95% confidence intervals on all marginal effects</li>
+<li>Format-by-format engagement breakdown</li>
+<li>Month-level fixed effect estimates</li>
+<li>Prioritized content recommendations tied directly to findings</li>
+<li>Methodology note suitable for internal presentation</li>
+</ul>
+</div>
+<div class="lead-form"><div class="report-contact"><h3>Request the full report</h3><p>For the complete study and recommendations, please send a brief email with your organization and role.</p>
+<a class="btn-primary" href="mailto:jimmy@jimmychenconsulting.com?subject=Request%20for%20Instagram%20brand%20research%20report">Email to request the report</a>
+<p class="form-note">This opens your email application. No information is submitted through this website.</p></div></div>
+</div>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="container">
-    <p>&copy; 2026 Jimmy Chen Consulting. All rights reserved.</p>
-    <p style="margin-top: 8px; font-size: 13px;">
+<div class="container">
+<p>© 2026 Jimmy Chen Consulting. All rights reserved.</p>
+<p style="margin-top: 8px; font-size: 13px;">
       Based on independent analysis of publicly available data.
       Jimmy Chen Consulting is not affiliated with, endorsed by, or sponsored by any brand mentioned herein.
     </p>
-  </div>
+</div>
 </footer>
-
-<script>
-  /* Scroll-triggered fade-in for finding cards */
-  document.querySelectorAll('.finding-card').forEach((el, i) => {
-    el.style.transitionDelay = (i * 70) + 'ms';
-    const obs = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { el.classList.add('visible'); obs.disconnect(); }
-    }, { threshold: 0.1 });
-    obs.observe(el);
-  });
-
-  /* Form submission handler */
-  document.getElementById('reportForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const name    = document.getElementById('fname').value.trim();
-    const email   = document.getElementById('femail').value.trim();
-    const company = document.getElementById('fcompany').value.trim();
-    const role    = document.getElementById('frole').value;
-    if (!name || !email || !company || !role) return;
-
-await fetch('https://formspree.io/f/mwvjvqjl', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, company, role })
-    });
-
-    this.style.display = 'none';
-    document.getElementById('formSuccess').style.display = 'block';
-  });
-</script>
-
+<script>document.querySelectorAll('.finding-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 70) + 'ms';
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { el.classList.add('visible'); obs.disconnect(); }
+  }, { threshold: 0.1 });
+  obs.observe(el);
+});</script>
 </body>
 </html>
