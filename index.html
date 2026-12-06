@@ -350,6 +350,43 @@ section { padding: 65px 0; }
 .contact-email { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
 #contact .card { max-width: 760px; margin: 0 auto; text-align: center; }
 #contact .card p { margin: 8px auto 16px; }
+#contact .contact-intro { max-width: 650px; }
+#contact .consultation-form { max-width: 620px; margin: 24px auto 0; text-align: left; }
+.form-field { margin-bottom: 16px; }
+.form-field label { display: block; margin-bottom: 6px; color: var(--text); font-size: 14px; font-weight: 600; }
+.form-required { color: var(--accent); }
+.form-field input, .form-field select, .form-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.form-field textarea { min-height: 112px; resize: vertical; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  outline: 3px solid rgba(37,99,235,.18);
+  border-color: var(--accent);
+}
+.form-note { color: var(--muted); font-size: 13px; line-height: 1.55; text-align: left; }
+.form-honeypot { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+#contact .form-error {
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  text-align: left;
+}
+#contact .form-success { display: none; padding: 16px; border: 1px solid #bfdbfe; border-radius: 8px; background: #eff6ff; color: #1e3a8a; }
+#contact .form-success:target, #contact .form-success.is-visible { display: block; }
+.consultation-submit { border: 0; font: inherit; cursor: pointer; }
+.consultation-submit:disabled { cursor: wait; opacity: .7; }
+.contact-email-option { margin-top: 22px !important; }
 @media(max-width: 940px) { .nav { height: auto; min-height: 84px; flex-wrap: wrap; padding: 12px 0; gap: 10px 16px; } .nav-links { flex: 1 1 480px; justify-content: flex-end; gap: 4px 12px; } .nav-links a { font-size: 14px; } .site-logo { max-width: 180px; height: auto; max-height: 60px; } }
 @media(max-width: 680px) {
   .nav { align-items: stretch; flex-direction: column; min-height: 0; padding: 10px 0 12px; gap: 6px; }
@@ -366,6 +403,9 @@ section { padding: 65px 0; }
   .section-title { font-size: 28px; margin-bottom: 16px; }
   .section-subtitle { font-size: 15px; margin-bottom: 26px; }
   .grid { gap: 16px; }
+  #contact .card { padding: 22px 18px; }
+  #contact .consultation-form { margin-top: 20px; }
+  .consultation-submit { width: 100%; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
 </style>
@@ -551,8 +591,43 @@ section { padding: 65px 0; }
 </div></section>
 <section class="container" id="contact">
 <h2 class="section-title">Contact</h2>
-<div class="card"><p>Tell me about the question you are trying to answer, the information available, and your timeline. We can discuss whether a focused engagement would be useful.</p>
-<p><a class="contact-email" href="mailto:jimmy@jimmychenconsulting.com">jimmy@jimmychenconsulting.com</a></p></div>
+<div class="card contact-card">
+<p class="contact-intro">Tell me about the question you are trying to answer, the information available, and your timeline. We can discuss whether a focused engagement would be useful.</p>
+<form id="consultation-form" class="consultation-form" name="jcc-consultation-request" method="POST" action="/index.html#consultation-success" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="jcc-consultation-request"/>
+<div class="form-honeypot" aria-hidden="true">
+  <label for="consultation-bot-field">Leave this field empty</label>
+  <input id="consultation-bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off"/>
+</div>
+<div class="form-field">
+  <label for="consultation-name">Name <span class="form-required" aria-hidden="true">*</span></label>
+  <input id="consultation-name" name="name" type="text" autocomplete="name" maxlength="120" required/>
+</div>
+<div class="form-field">
+  <label for="consultation-email">Work email <span class="form-required" aria-hidden="true">*</span></label>
+  <input id="consultation-email" name="email" type="email" autocomplete="email" maxlength="254" required/>
+</div>
+<div class="form-field">
+  <label for="consultation-area">Area of interest</label>
+  <select id="consultation-area" name="area">
+    <option value="">Select an area</option>
+    <option value="Data Analytics and Visualization">Data Analytics and Visualization</option>
+    <option value="Operations and Supply Chain">Operations and Supply Chain</option>
+    <option value="Marketing Analytics">Marketing Analytics</option>
+    <option value="Not Sure Yet">Not Sure Yet</option>
+  </select>
+</div>
+<div class="form-field">
+  <label for="consultation-challenge">Brief description of the challenge <span class="form-required" aria-hidden="true">*</span></label>
+  <textarea id="consultation-challenge" name="challenge" rows="4" maxlength="1200" required placeholder="What decision or operational question are you working through?"></textarea>
+</div>
+<p class="form-note">Please do not include confidential business, customer, employee, or financial information. This form is submitted through Netlify Forms.</p>
+<p id="consultation-error" class="form-error" role="alert" tabindex="-1" hidden></p>
+<button class="btn-primary consultation-submit" type="submit">Send consultation request</button>
+</form>
+<p id="consultation-success" class="form-success" role="status" tabindex="-1">Thank you. Your request was submitted successfully.</p>
+<p class="contact-email-option">Prefer email? <a class="contact-email" href="mailto:jimmy@jimmychenconsulting.com">jimmy@jimmychenconsulting.com</a></p>
+</div>
 </section>
 </main>
 <footer>
@@ -560,5 +635,44 @@ section { padding: 65px 0; }
     © 2026 Jimmy Chen Consulting. All rights reserved.
   </div>
 </footer>
+<script>
+  (() => {
+    const form = document.getElementById("consultation-form");
+    const errorMessage = document.getElementById("consultation-error");
+    const successMessage = document.getElementById("consultation-success");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorMessage.hidden = true;
+      errorMessage.textContent = "";
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending…";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (!response.ok) throw new Error("The form submission was not accepted.");
+
+        form.hidden = true;
+        successMessage.classList.add("is-visible");
+        successMessage.focus();
+      } catch {
+        errorMessage.textContent = "We couldn’t submit your request. Please try again or email jimmy@jimmychenconsulting.com.";
+        errorMessage.hidden = false;
+        errorMessage.focus();
+      } finally {
+        if (!form.hidden) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
+    });
+  })();
+</script>
 </body>
 </html>
