@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "gwbj1-WdUa2bslc9lixlR"
+uri = "file://.local/exports/JimmyChenConsulting-website-updates.zip"
+type = "unspecified"
+title = "Jimmy Chen Consulting website update files"
+description = "A ZIP containing all 15 website files changed on consultation-form compared with its GitHub branch, including the homepage cards, Business Insights pages, and optimized images."
+logical_id = "8467c8f0-8cc1-4319-8260-6bb996e75856"
+content_hash = "sha256:fa639546c8ad58e2900282789890b7dd6c5258d614d6ee4e34cc6499c3d02f52"
+size = 825808
+mtime_ms = 1797712422049
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:a0ed7d0e-32f1-46a2-869f-fe01adf2d738/8467c8f0-8cc1-4319-8260-6bb996e75856/ed20ba18-bfca-4314-a9bf-add1b34e7912"
+storage_version_token = "1797712431556718"
+content_type = "application/octet-stream"
