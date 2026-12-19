@@ -352,6 +352,48 @@ section { padding: 65px 0; }
 #contact .card p { margin: 8px auto 16px; }
 #contact .contact-intro { max-width: 650px; }
 #contact .consultation-form { max-width: 620px; margin: 24px auto 0; text-align: left; }
+.home-insights-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-insight-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(15,23,42,.035);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.home-insight-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 22px rgba(15,23,42,.09);
+}
+.home-insight-card:focus-visible {
+  outline: 3px solid rgba(37,99,235,.28);
+  outline-offset: 3px;
+}
+.home-insight-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+.home-insight-card__body { flex: 1; padding: 12px 14px 14px; }
+.home-insight-card__category {
+  margin: 0 0 5px;
+  color: #667085;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.home-insight-card h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.home-insight-card__description { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.home-insights-more { margin: 24px 0 0; text-align: center; }
+@media(max-width: 940px) { .home-insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .form-field { margin-bottom: 16px; }
 .form-field label { display: block; margin-bottom: 6px; color: var(--text); font-size: 14px; font-weight: 600; }
 .form-required { color: var(--accent); }
@@ -403,11 +445,20 @@ section { padding: 65px 0; }
   .section-title { font-size: 28px; margin-bottom: 16px; }
   .section-subtitle { font-size: 15px; margin-bottom: 26px; }
   .grid { gap: 16px; }
+  .home-insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .home-insight-card__body { padding: 11px 12px 12px; }
+  .home-insight-card h3 { font-size: 14px; }
+  .home-insight-card__description { font-size: 12px; }
   #contact .card { padding: 22px 18px; }
   #contact .consultation-form { margin-top: 20px; }
   .consultation-submit { width: 100%; }
 }
-@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+@media(max-width: 420px) { .home-insights-grid { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .home-insight-card { transition: none; }
+  .home-insight-card:hover { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -468,7 +519,45 @@ section { padding: 65px 0; }
 </div>
 </section>
 
-
+<section class="container home-insights" id="business-insights">
+<h2 class="section-title">Business Insights</h2>
+<p class="section-subtitle">Practical questions about profitability, inventory, staffing, and business growth—explored through data and analytical thinking.</p>
+<div class="home-insights-grid" aria-label="Featured Business Insights">
+<a class="home-insight-card" href="/business-insights/product-profitability">
+<img src="/images/product-profitability.webp" alt="A bakery owner welcomes customers from behind a counter of fresh pastries." width="1672" height="941" loading="lazy"/>
+<div class="home-insight-card__body">
+<p class="home-insight-card__category">Profitability</p>
+<h3>Your Best-Selling Product May Not Be Your Best Product</h3>
+<p class="home-insight-card__description">Understand the difference between sales and profitability.</p>
+</div>
+</a>
+<a class="home-insight-card" href="/business-insights/inventory-management">
+<img src="/images/inventory-management.webp" alt="A shopper browses merchandise in an independent retail store." width="1672" height="941" loading="lazy"/>
+<div class="home-insight-card__body">
+<p class="home-insight-card__category">Inventory Management</p>
+<h3>How Much Cash Is Sitting on Your Shelves?</h3>
+<p class="home-insight-card__description">Identify excess inventory and slow-moving products.</p>
+</div>
+</a>
+<a class="home-insight-card" href="/business-insights/employee-scheduling">
+<img src="/images/employee-scheduling.webp" alt="Restaurant employees prepare meals together in a commercial kitchen." width="1672" height="941" loading="lazy"/>
+<div class="home-insight-card__body">
+<p class="home-insight-card__category">Operations Management</p>
+<h3>Are You Scheduling Employees at the Right Times?</h3>
+<p class="home-insight-card__description">Match staffing decisions with customer demand.</p>
+</div>
+</a>
+<a class="home-insight-card" href="/business-insights/sales-and-profitability">
+<img src="/images/sales-and-profitability.webp" alt="A business owner reviews charts and notes at a laptop in her workspace." width="1672" height="941" loading="lazy"/>
+<div class="home-insight-card__body">
+<p class="home-insight-card__category">Business Analytics</p>
+<h3>Sales Are Growing. Why Are Profits Shrinking?</h3>
+<p class="home-insight-card__description">Investigate the hidden costs behind business growth.</p>
+</div>
+</a>
+</div>
+<p class="home-insights-more"><a class="btn-primary" href="/business-insights">Explore all Business Insights</a></p>
+</section>
 
 <section class="container" id="experience">
 <h2 class="section-title">Selected Experience</h2>
