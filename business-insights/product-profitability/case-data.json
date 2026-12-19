@@ -1,0 +1,123 @@
+{
+  "market": {
+    "locations": 3,
+    "products": 5000,
+    "months": 12,
+    "years": 10
+  },
+  "pareto": [
+    [0, 0],
+    [5, 45],
+    [10, 65],
+    [20, 80],
+    [30, 87],
+    [40, 92],
+    [50, 95],
+    [60, 96.5],
+    [70, 97.7],
+    [80, 98.7],
+    [90, 99.5],
+    [100, 100]
+  ],
+  "distributionSegments": [
+    { "startPercent": 0, "endPercent": 5, "revenueShare": 45, "label": "Top 5%" },
+    { "startPercent": 5, "endPercent": 10, "revenueShare": 20, "label": "5–10%" },
+    { "startPercent": 10, "endPercent": 20, "revenueShare": 15, "label": "10–20%" },
+    { "startPercent": 20, "endPercent": 30, "revenueShare": 7, "label": "20–30%" },
+    { "startPercent": 30, "endPercent": 40, "revenueShare": 5, "label": "30–40%" },
+    { "startPercent": 40, "endPercent": 50, "revenueShare": 3, "label": "40–50%" },
+    { "startPercent": 50, "endPercent": 60, "revenueShare": 1.5, "label": "50–60%" },
+    { "startPercent": 60, "endPercent": 70, "revenueShare": 1.2, "label": "60–70%" },
+    { "startPercent": 70, "endPercent": 80, "revenueShare": 1, "label": "70–80%" },
+    { "startPercent": 80, "endPercent": 90, "revenueShare": 0.8, "label": "80–90%" },
+    { "startPercent": 90, "endPercent": 100, "revenueShare": 0.5, "label": "Bottom 10%" }
+  ],
+  "complexity": [
+    { "measure": "Number of products", "top": 20, "middle": 30, "bottom": 50 },
+    { "measure": "Sales revenue", "top": 80, "middle": 15, "bottom": 5 },
+    { "measure": "Inventory investment", "top": 50, "middle": 25, "bottom": 25 },
+    { "measure": "Product administration hours", "top": 30, "middle": 30, "bottom": 40 }
+  ],
+  "basket": {
+    "annualUnits": 24,
+    "unitPrice": 8,
+    "directRevenue": 192,
+    "transactions": 24,
+    "averageBasketRevenue": 120,
+    "totalBasketRevenue": 2880,
+    "otherRevenue": 2688,
+    "items": [
+      { "label": "Specialty vanilla bean paste", "value": 8 },
+      { "label": "Kitchen accessories", "value": 42 },
+      { "label": "Other baking supplies", "value": 35 },
+      { "label": "Specialty foods", "value": 23 },
+      { "label": "Other merchandise", "value": 12 }
+    ]
+  },
+  "network": {
+    "conceptual": true,
+    "nodes": [
+      { "id": "vanilla", "label": "Specialty ingredient", "revenue": 192, "x": 360, "y": 225, "central": true },
+      { "id": "flour", "label": "Premium flour", "revenue": 4600, "x": 155, "y": 105 },
+      { "id": "tools", "label": "Baking tools", "revenue": 6200, "x": 565, "y": 85 },
+      { "id": "bowls", "label": "Mixing bowls", "revenue": 5100, "x": 595, "y": 310 },
+      { "id": "chocolate", "label": "Chocolate", "revenue": 4000, "x": 170, "y": 355 },
+      { "id": "spices", "label": "Spices", "revenue": 3500, "x": 335, "y": 450 },
+      { "id": "sugar", "label": "Sugar", "revenue": 5800, "x": 360, "y": 55 },
+      { "id": "yeast", "label": "Yeast", "revenue": 950, "x": 65, "y": 230 },
+      { "id": "decor", "label": "Cake decorations", "revenue": 700, "x": 680, "y": 440 }
+    ],
+    "links": [
+      { "source": "vanilla", "target": "flour", "strength": 0.8, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "tools", "strength": 0.7, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "bowls", "strength": 0.9, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "chocolate", "strength": 0.65, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "spices", "strength": 0.55, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "sugar", "strength": 0.7, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "yeast", "strength": 0.3, "note": "Illustrative co-purchasing relationship" },
+      { "source": "vanilla", "target": "decor", "strength": 0.35, "note": "Illustrative co-purchasing relationship" },
+      { "source": "flour", "target": "sugar", "strength": 0.6, "note": "Illustrative relationship among regular products" },
+      { "source": "flour", "target": "chocolate", "strength": 0.8, "note": "Illustrative relationship among regular products" },
+      { "source": "tools", "target": "bowls", "strength": 0.5, "note": "Illustrative relationship among regular products" },
+      { "source": "chocolate", "target": "spices", "strength": 0.55, "note": "Illustrative relationship among regular products" },
+      { "source": "yeast", "target": "flour", "strength": 0.35, "note": "Illustrative relationship among regular products" },
+      { "source": "decor", "target": "bowls", "strength": 0.25, "note": "Illustrative relationship among regular products" }
+    ]
+  },
+  "association": {
+    "transactions": 10000,
+    "productA": 100,
+    "productB": 500,
+    "both": 40
+  },
+  "transactionMatrix": {
+    "products": ["A", "B", "C", "D", "E"],
+    "rows": [
+      [1, 1, 0, 0, 1],
+      [0, 1, 1, 0, 0],
+      [1, 1, 0, 1, 0],
+      [0, 0, 1, 0, 1],
+      [1, 1, 0, 0, 0]
+    ]
+  },
+  "financialDefaults": {
+    "directRevenue": 192,
+    "otherRevenue": 2688,
+    "directMargin": 35,
+    "otherMargin": 40,
+    "avoidableSavings": 180,
+    "associatedSalesLost": 15
+  },
+  "dashboard": [
+    { "product": "Specialty vanilla bean paste", "annualRevenue": 192, "directContribution": 67.2, "baskets": 24, "associatedOtherRevenue": 2688, "avoidableCosts": 180, "action": "Investigate before removing" },
+    { "product": "Premium bread flour", "annualRevenue": 16800, "directContribution": 5880, "baskets": 910, "associatedOtherRevenue": 22100, "avoidableCosts": 420, "action": "Prioritize availability" },
+    { "product": "Chocolate couverture", "annualRevenue": 12300, "directContribution": 4428, "baskets": 640, "associatedOtherRevenue": 17600, "avoidableCosts": 260, "action": "Maintain and monitor" },
+    { "product": "Decorating gel set", "annualRevenue": 860, "directContribution": 301, "baskets": 72, "associatedOtherRevenue": 1040, "avoidableCosts": 95, "action": "Review with managers" },
+    { "product": "Seasonal gift tin", "annualRevenue": 4900, "directContribution": 1764, "baskets": 370, "associatedOtherRevenue": 6200, "avoidableCosts": 140, "action": "Check seasonality" },
+    { "product": "Ceramic mixing bowl", "annualRevenue": 7450, "directContribution": 2607.5, "baskets": 440, "associatedOtherRevenue": 13900, "avoidableCosts": 210, "action": "Protect or optimize" },
+    { "product": "Specialty yeast culture", "annualRevenue": 540, "directContribution": 189, "baskets": 52, "associatedOtherRevenue": 480, "avoidableCosts": 165, "action": "Assess sourcing options" },
+    { "product": "Vanilla sugar blend", "annualRevenue": 1120, "directContribution": 392, "baskets": 98, "associatedOtherRevenue": 1720, "avoidableCosts": 70, "action": "Review replenishment" },
+    { "product": "Reusable piping bags", "annualRevenue": 2250, "directContribution": 787.5, "baskets": 150, "associatedOtherRevenue": 3670, "avoidableCosts": 90, "action": "Maintain and monitor" },
+    { "product": "Limited-edition spice set", "annualRevenue": 680, "directContribution": 238, "baskets": 47, "associatedOtherRevenue": 950, "avoidableCosts": 110, "action": "Review with managers" }
+  ]
+}
