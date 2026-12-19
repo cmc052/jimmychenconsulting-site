@@ -38,10 +38,10 @@
     <h3 class="figure-title" id="figure-1-title">Willow Creek Market at a Glance</h3>
     <p class="figure-description">A fictional specialty retailer created for this illustrative case.</p>
     <div class="stat-grid at-a-glance" aria-label="Willow Creek Market case assumptions">
-      <div class="stat"><span class="stat-value">3</span><span class="stat-label">Retail locations</span></div>
-      <div class="stat"><span class="stat-value">5,000</span><span class="stat-label">Unique products</span></div>
-      <div class="stat"><span class="stat-value">12</span><span class="stat-label">Months of transaction history</span></div>
-      <div class="stat"><span class="stat-value">10</span><span class="stat-label">Years in business</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10V6l7-3 7 3v4M5 10v10h14V10M9 20v-6h6v6"/></svg><span class="stat-value">3</span><span class="stat-label">Retail locations</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8ZM8 8l4-5 4 5M8 12v4M12 12v4M16 12v4"/></svg><span class="stat-value">5,000</span><span class="stat-label">Unique products</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M7 13h3M14 13h3M7 17h3"/></svg><span class="stat-value">12</span><span class="stat-label">Months of transaction history</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 2h8"/></svg><span class="stat-value">10</span><span class="stat-label">Years in business</span></div>
     </div>
     <figcaption>Willow Creek Market is a fictional retailer created for this illustrative case.</figcaption>
   </figure>
@@ -249,8 +249,18 @@
         <button class="reset-button" type="button" data-reset-financial>Reset to Illustrative Example</button>
       </div>
     </div>
-    <div class="chart-frame"><div class="visual-mount" data-visual="waterfall" aria-label="Financial impact waterfall"></div></div>
-    <div class="chart-frame"><div class="visual-mount" data-visual="sensitivity" aria-label="Sensitivity to associated sales lost"></div></div>
+    <figure class="case-figure" aria-labelledby="figure-10-title">
+      <span class="figure-number">VISUAL 10</span>
+      <h4 class="figure-title" id="figure-10-title">Financial Impact Waterfall</h4>
+      <p class="figure-description">How modeled savings and contribution losses combine into a net annual impact.</p>
+      <div class="chart-frame"><div class="visual-mount" data-visual="waterfall" aria-label="Financial impact waterfall"></div></div>
+    </figure>
+    <figure class="case-figure" aria-labelledby="figure-11-title">
+      <span class="figure-number">VISUAL 11</span>
+      <h4 class="figure-title" id="figure-11-title">How Sensitive Is the Decision to Customer Behavior?</h4>
+      <p class="figure-description">The chart updates as the modeled percentage of associated other-product sales lost changes.</p>
+      <div class="chart-frame"><div class="visual-mount" data-visual="sensitivity" aria-label="Sensitivity to associated sales lost"></div></div>
+    </figure>
     <p class="assumption-note">This simplified model assumes no substitution for the discontinued product, constant contribution margins, no significant change in other prices or costs, and genuinely avoidable annual cost savings. The estimated loss of associated sales is a scenario assumption, not a measured causal effect. Inventory liquidation, implementation expenses, and other one-time costs are excluded.</p>
     <noscript><p class="method-note">The default calculation is shown above. The editable scenario controls and charts require JavaScript; the initial result is −$48.48 with a break-even associated sales loss of approximately 10.49%.</p></noscript>
   </section>
@@ -324,6 +334,7 @@
         <p class="figure-description">Each row is a transaction; each binary column indicates a product. Select a cell to toggle its example value.</p>
         <div class="visual-mount" data-visual="transaction-matrix"></div>
         <p class="matrix-explanation">For binary matrix <strong>X</strong>, the product co-occurrence matrix is <strong>C = XᵀX</strong>.</p>
+        <details class="data-table-details"><summary>View the default transaction matrix</summary><div class="table-scroll"><table><thead><tr><th scope="col">Transaction</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">T1</th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">T2</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">T3</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">T4</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">T5</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details>
         <figcaption>This small teaching example is not a fabricated 5,000-product transaction dataset.</figcaption>
       </figure>
       <details><summary>MATLAB example: sparse product co-occurrence</summary>
@@ -354,6 +365,7 @@ associationResults = table(i, j, jointCount, ...
         <span class="figure-number">VISUAL 15</span><h3 class="figure-title" id="figure-15-title">Product Co-Occurrence Heatmap</h3>
         <p class="figure-description">The diagonal gives individual product counts; off-diagonal cells show joint transaction counts.</p>
         <div class="visual-mount" data-visual="cooccurrence-heatmap"></div>
+        <details class="data-table-details"><summary>View the default co-occurrence matrix</summary><div class="table-scroll"><table class="heatmap"><thead><tr><th scope="col">Product</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">A</th><td>3</td><td>3</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">B</th><td>3</td><td>4</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">C</th><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">E</th><td>1</td><td>1</td><td>1</td><td>0</td><td>2</td></tr></tbody></table></div></details>
         <figcaption>Cell values are recalculated from the editable binary transaction matrix above.</figcaption>
       </figure>
     </div>
@@ -383,6 +395,18 @@ associationResults = table(i, j, jointCount, ...
         <span class="figure-number">VISUAL 16</span><h3 class="figure-title" id="figure-16-title">Illustrative Product Assortment Dashboard</h3>
         <p class="figure-description">All values are synthetic and shown only to demonstrate a screening workflow. Actions require managerial review.</p>
         <div class="visual-mount" data-visual="assortment-dashboard"></div>
+        <details class="data-table-details"><summary>View the illustrative sample products</summary><div class="table-scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">Annual revenue</th><th scope="col">Direct contribution</th><th scope="col">Baskets</th><th scope="col">Associated other revenue</th><th scope="col">Multiplier</th><th scope="col">Avoidable costs</th><th scope="col">Potential action</th></tr></thead><tbody>
+          <tr><th scope="row">Specialty vanilla bean paste</th><td>$192</td><td>$67.20</td><td>24</td><td>$2,688</td><td>14×</td><td>$180</td><td>Investigate before removing</td></tr>
+          <tr><th scope="row">Premium bread flour</th><td>$16,800</td><td>$5,880</td><td>910</td><td>$22,100</td><td>1.32×</td><td>$420</td><td>Prioritize availability</td></tr>
+          <tr><th scope="row">Chocolate couverture</th><td>$12,300</td><td>$4,428</td><td>640</td><td>$17,600</td><td>1.43×</td><td>$260</td><td>Maintain and monitor</td></tr>
+          <tr><th scope="row">Decorating gel set</th><td>$860</td><td>$301</td><td>72</td><td>$1,040</td><td>1.21×</td><td>$95</td><td>Review with managers</td></tr>
+          <tr><th scope="row">Seasonal gift tin</th><td>$4,900</td><td>$1,764</td><td>370</td><td>$6,200</td><td>1.27×</td><td>$140</td><td>Check seasonality</td></tr>
+          <tr><th scope="row">Ceramic mixing bowl</th><td>$7,450</td><td>$2,607.50</td><td>440</td><td>$13,900</td><td>1.87×</td><td>$210</td><td>Protect or optimize</td></tr>
+          <tr><th scope="row">Specialty yeast culture</th><td>$540</td><td>$189</td><td>52</td><td>$480</td><td>0.89×</td><td>$165</td><td>Assess sourcing options</td></tr>
+          <tr><th scope="row">Vanilla sugar blend</th><td>$1,120</td><td>$392</td><td>98</td><td>$1,720</td><td>1.54×</td><td>$70</td><td>Review replenishment</td></tr>
+          <tr><th scope="row">Reusable piping bags</th><td>$2,250</td><td>$787.50</td><td>150</td><td>$3,670</td><td>1.63×</td><td>$90</td><td>Maintain and monitor</td></tr>
+          <tr><th scope="row">Limited-edition spice set</th><td>$680</td><td>$238</td><td>47</td><td>$950</td><td>1.40×</td><td>$110</td><td>Review with managers</td></tr>
+        </tbody></table></div></details>
         <figcaption>The specialty ingredient retains the same $192 direct revenue, $67.20 contribution, 24 baskets, $2,688 associated other-product revenue, 14× descriptive multiplier, and $180 avoidable-cost assumption used above.</figcaption>
       </figure>
     </div>
@@ -417,7 +441,7 @@ associationResults = table(i, j, jointCount, ...
   <p class="references-note">These sources provide methodological background. They are not sources for the fictional numerical data or the proposed consulting framework.</p>
   <ol class="references">
     <li>Agrawal, R., Imieliński, T., &amp; Swami, A. (1993). “Mining association rules between sets of items in large databases.” <em>Proceedings of the 1993 ACM SIGMOD International Conference on Management of Data</em>, 207–216. <a href="https://doi.org/10.1145/170035.170072" target="_blank" rel="noopener">https://doi.org/10.1145/170035.170072</a></li>
-    <li>Agrawal, R., &amp; Srikant, R. (1994). “Fast algorithms for mining association rules.” <em>Proceedings of the 20th International Conference on Very Large Data Bases</em>, 487–499. <a href="https://www.vldb.org/conf/1994/P487.PDF" target="_blank" rel="noopener">VLDB proceedings paper</a></li>
+    <li>Agrawal, R., &amp; Srikant, R. (1994). “Fast algorithms for mining association rules in large databases.” <em>Proceedings of the 20th International Conference on Very Large Data Bases</em>, 487–499. <a href="https://doi.org/10.5555/645920.672836" target="_blank" rel="noopener">https://doi.org/10.5555/645920.672836</a></li>
     <li>Han, J., Pei, J., &amp; Yin, Y. (2000). “Mining frequent patterns without candidate generation.” <em>Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data</em>, 1–12. <a href="https://doi.org/10.1145/342009.335372" target="_blank" rel="noopener">https://doi.org/10.1145/342009.335372</a></li>
     <li>Zaki, M. J. (2000). “Scalable algorithms for association mining.” <em>IEEE Transactions on Knowledge and Data Engineering, 12</em>(3), 372–390. <a href="https://doi.org/10.1109/69.846291" target="_blank" rel="noopener">https://doi.org/10.1109/69.846291</a></li>
     <li>Newman, M. (2018). <em>Networks</em> (2nd ed.). Oxford University Press. <a href="https://doi.org/10.1093/oso/9780198805090.001.0001" target="_blank" rel="noopener">https://doi.org/10.1093/oso/9780198805090.001.0001</a></li>

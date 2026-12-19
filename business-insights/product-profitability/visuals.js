@@ -22,7 +22,7 @@ const svgText = (x, y, text, anchor = "middle", extra = "") =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${text}</text>`;
 
 function installSvg(el, viewBox, label, content, className = "") {
-  el.innerHTML = `<svg class="${className}" viewBox="${viewBox}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><title>${label}</title>${content}</svg>`;
+  el.innerHTML = `<svg class="${className}" viewBox="${viewBox}" role="group" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><title>${label}</title>${content}</svg>`;
 }
 
 function renderPareto(el, data) {
@@ -72,7 +72,7 @@ function makeLongTail(data) {
     const average = segment.revenueShare / count;
     for (let i = 0; i < count; i += 1) {
       const position = count === 1 ? 0.5 : i / (count - 1);
-      values.push(average * (1.1 - 0.2 * position));
+      values.push(average * (1.08 - 0.16 * position));
     }
   }
   return values;
@@ -92,6 +92,15 @@ function renderLongTail(el, data) {
   const x = (rank) => left + (rank / (values.length - 1)) * plotWidth;
   const y = (value) => top + plotHeight - (value / max) * plotHeight;
   const path = values.map((value, index) => `${index === 0 ? "M" : "L"}${x(index).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
+  let cumulative = 0;
+  const checkpoints = values.map((value, index) => {
+    cumulative += value;
+    return { index, value, cumulative };
+  }).filter(({ index }) => index === 0 || (index + 1) % 250 === 0 || index === values.length - 1);
+  const markers = checkpoints.map(({ index, value, cumulative: revenueShare }) => {
+    const rank = index + 1;
+    return `<circle cx="${x(index)}" cy="${y(value)}" r="4" fill="${COLORS.blue}" stroke="#fff" stroke-width="1.5" tabindex="0" aria-label="Product rank ${rank}, illustrative individual revenue share ${value.toFixed(3)} percent, cumulative revenue share ${revenueShare.toFixed(1)} percent"><title>Rank ${rank.toLocaleString("en-US")} of ${values.length.toLocaleString("en-US")}: illustrative product revenue share ${value.toFixed(3)}%; cumulative share through this rank ${revenueShare.toFixed(1)}%</title></circle>`;
+  }).join("");
   const content = `
     <rect x="${left}" y="${top}" width="${plotWidth * 0.2}" height="${plotHeight}" fill="${COLORS.blueWash}"/>
     <rect x="${left + plotWidth * 0.5}" y="${top}" width="${plotWidth * 0.5}" height="${plotHeight}" fill="${COLORS.amberWash}"/>
@@ -100,6 +109,7 @@ function renderLongTail(el, data) {
       return `<line x1="${left}" x2="${width - right}" y1="${yPos}" y2="${yPos}" stroke="${COLORS.grid}"/>${svgText(left - 10, yPos + 4, `${tick}%`, "end")}`;
     }).join("")}
     <path d="${path}" fill="none" stroke="${COLORS.blue}" stroke-width="2.4" stroke-linejoin="round"/>
+    ${markers}
     <line x1="${left}" x2="${width - right}" y1="${height - bottom}" y2="${height - bottom}" stroke="#84909d"/>
     ${svgText(left, height - bottom + 22, "1")}
     ${svgText(left + plotWidth * 0.2, height - bottom + 22, "1,000")}
@@ -128,7 +138,8 @@ function renderComplexity(el, data) {
     const segments = parts.map(([key, value, color]) => {
       const segmentX = left + (offset / 100) * barWidth;
       offset += value;
-      return `<rect x="${segmentX}" y="${y}" width="${(value / 100) * barWidth}" height="28" fill="${color}" tabindex="0" role="img" aria-label="${row.measure}, ${key} tier: ${value}%"><title>${row.measure} — ${key} tier: ${value}%</title></rect>${svgText(segmentX + (value / 200) * barWidth, y + 19, `${value}%`, "middle", `fill="#fff" font-weight="600"`)}`
+      const labelColor = color === COLORS.blue ? "#ffffff" : COLORS.ink;
+      return `<rect x="${segmentX}" y="${y}" width="${(value / 100) * barWidth}" height="28" fill="${color}" tabindex="0" role="img" aria-label="${row.measure}, ${key} tier: ${value}%"><title>${row.measure} — ${key} tier: ${value}%</title></rect>${svgText(segmentX + (value / 200) * barWidth, y + 19, `${value}%`, "middle", `style="fill:${labelColor};font-weight:600"`)}`
     }).join("");
     return `${svgText(left - 12, y + 18, row.measure, "end", `fill="${COLORS.ink}"`)}${segments}`;
   }).join("");
@@ -143,24 +154,30 @@ function renderBasket(el, data) {
   const width = 760;
   const height = 385;
   const basketItems = data.basket.items;
-  const labels = basketItems.map((item, index) =>
-    `<g tabindex="0" role="img" aria-label="${item.label}: $${item.value}"><title>${item.label}: $${item.value} of the illustrative average $120 basket</title><rect x="${40 + index * 140}" y="${index === 0 ? 148 : 170 + (index % 2) * 14}" width="110" height="${index === 0 ? 100 : 70}" rx="8" fill="${index === 0 ? COLORS.amber : ["#d7e2ec", "#dce7dc", "#d9d4e2", "#d6e1e9"][index - 1]}" stroke="${index === 0 ? "#956824" : "#bdc9d4"}"/><text x="${95 + index * 140}" y="${index === 0 ? 194 : 212 + (index % 2) * 14}" text-anchor="middle" fill="${COLORS.ink}" font-size="13">${index === 0 ? "$8" : `$${item.value}`}</text><text x="${95 + index * 140}" y="${index === 0 ? 216 : 234 + (index % 2) * 14}" text-anchor="middle" fill="${COLORS.ink}" font-size="10">${item.label.split(" ").slice(0, 2).join(" ")}</text></g>`
-  ).join("");
+  const labels = basketItems.map((item, index) => {
+    const x = 100 + index * 118;
+    const y = index === 0 ? 157 : 175 + (index % 2) * 12;
+    const words = item.label.split(" ");
+    const labelOne = words.length > 2 ? words.slice(0, 2).join(" ") : words[0];
+    const labelTwo = words.length > 2 ? words.slice(2).join(" ") : words.slice(1).join(" ");
+    const fill = index === 0 ? COLORS.amber : ["#d7e2ec", "#dce7dc", "#d9d4e2", "#d6e1e9"][index - 1];
+    return `<g tabindex="0" role="img" aria-label="${item.label}: $${item.value}"><title>${item.label}: $${item.value} of the illustrative average $120 basket</title><rect x="${x}" y="${y}" width="100" height="${index === 0 ? 112 : 88}" rx="8" fill="${fill}" stroke="${index === 0 ? "#956824" : "#bdc9d4"}"/><text x="${x + 50}" y="${y + 34}" text-anchor="middle" style="fill:${COLORS.ink};font-size:13px">${index === 0 ? "$8" : `$${item.value}`}</text><text x="${x + 50}" y="${y + 59}" text-anchor="middle" style="fill:${COLORS.ink};font-size:9.5px">${labelOne}</text><text x="${x + 50}" y="${y + 73}" text-anchor="middle" style="fill:${COLORS.ink};font-size:9.5px">${labelTwo}</text></g>`;
+  }).join("");
   const barX = 26;
   const barY = 315;
   const barWidth = width - 52;
   const ingredientWidth = (data.basket.unitPrice / data.basket.averageBasketRevenue) * barWidth;
   const content = `
-    <text x="24" y="28" fill="${COLORS.ink}" font-size="15" font-weight="600">The $8 product inside a $120 shopping basket</text>
-    <path d="M150 95 L190 148 M610 95 L570 148 M150 95 L190 270 Q200 292 220 292 H540 Q560 292 570 270 L610 95" fill="none" stroke="${COLORS.slate}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="178" y1="245" x2="582" y2="245" stroke="${COLORS.grid}" stroke-width="4"/>
-    <line x1="195" y1="205" x2="565" y2="205" stroke="${COLORS.grid}" stroke-width="4"/>
+    <text x="24" y="28" style="fill:${COLORS.ink};font-size:14px;font-weight:600">One illustrative $120 basket</text>
+    <path d="M80 92 L120 150 M680 92 L640 150 M80 92 L120 270 Q130 296 155 296 H605 Q630 296 640 270 L680 92" fill="none" stroke="${COLORS.slate}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="126" y1="245" x2="634" y2="245" stroke="${COLORS.grid}" stroke-width="4"/>
+    <line x1="122" y1="210" x2="638" y2="210" stroke="${COLORS.grid}" stroke-width="4"/>
     ${labels}
     <rect x="${barX}" y="${barY}" width="${ingredientWidth}" height="25" rx="5" fill="${COLORS.amber}"/>
     <rect x="${barX + ingredientWidth}" y="${barY}" width="${barWidth - ingredientWidth}" height="25" rx="5" fill="${COLORS.blue}"/>
-    ${svgText(barX + barWidth / 2, barY + 17, "$112 in other merchandise", "middle", `fill="#fff" font-weight="600"`)}
+    ${svgText(barX + barWidth / 2, barY + 17, "$112 in other merchandise", "middle", `style="fill:#ffffff;font-weight:600"`)}
     ${svgText(barX + ingredientWidth / 2, barY + 48, "$8 specialty ingredient", "middle")}
-    ${svgText(width - 28, barY + 48, "$120 average basket", "end", `fill="${COLORS.ink}" font-weight="600"`)}`;
+    ${svgText(width - 28, barY + 48, "$120 average basket", "end", `style="fill:${COLORS.ink};font-weight:600"`)}`;
   installSvg(el, `0 0 ${width} ${height}`, "Illustration of an eight-dollar ingredient alongside 112 dollars of other merchandise in an illustrative 120-dollar basket", content);
 }
 
@@ -176,8 +193,8 @@ function renderBasketRevenue(el, data) {
       <div class="figure-metric"><span class="figure-metric__value">${money(total)}</span><span class="figure-metric__label">Total associated basket revenue</span></div>
     </div>
     <div class="bar-track" role="img" aria-label="${ingredientShare.toFixed(2)} percent specialty ingredient and ${(100 - ingredientShare).toFixed(2)} percent other merchandise">
-      <div class="bar-segment segment--tail" style="width:${ingredientShare}%"><span>${ingredientShare.toFixed(2)}%</span></div>
-      <div class="bar-segment segment--top" style="width:${100 - ingredientShare}%"><span>${(100 - ingredientShare).toFixed(2)}% other merchandise</span></div>
+      <div class="bar-segment segment--tail" style="width:${ingredientShare}%" title="Specialty ingredient: ${money(direct)} (${ingredientShare.toFixed(2)}%)"><span>${ingredientShare.toFixed(2)}%</span></div>
+      <div class="bar-segment segment--top" style="width:${100 - ingredientShare}%" title="Other merchandise: ${money(other)} (${(100 - ingredientShare).toFixed(2)}%)"><span>${(100 - ingredientShare).toFixed(2)}% other merchandise</span></div>
     </div>
     <p class="figure-caption">Associated revenue is descriptive co-occurrence, not incremental or causal sales.</p>`;
   el.innerHTML = content;
@@ -190,7 +207,7 @@ function renderNetwork(el, data) {
   const edges = data.network.links.map((link) => {
     const source = nodeMap[link.source];
     const target = nodeMap[link.target];
-    return `<line x1="${source.x}" y1="${source.y}" x2="${target.x}" y2="${target.y}" stroke="${link.source === "vanilla" || link.target === "vanilla" ? "#90a4b4" : "#b6c2cc"}" stroke-width="${1 + link.strength * 4}" stroke-linecap="round" tabindex="0"><title>${link.note}: ${source.label} and ${target.label}; illustrative strength ${link.strength.toFixed(2)}</title></line>`;
+    return `<line x1="${source.x}" y1="${source.y}" x2="${target.x}" y2="${target.y}" stroke="${link.source === "vanilla" || link.target === "vanilla" ? "#90a4b4" : "#b6c2cc"}" stroke-width="${1 + link.strength * 4}" stroke-linecap="round" tabindex="0" role="img" aria-label="${link.note}: ${source.label} and ${target.label}; illustrative strength ${link.strength.toFixed(2)}"><title>${link.note}: ${source.label} and ${target.label}; illustrative strength ${link.strength.toFixed(2)}</title></line>`;
   }).join("");
   const nodes = data.network.nodes.map((node) => {
     const radius = node.central ? 16 : Math.max(12, Math.min(34, 6 + Math.sqrt(node.revenue) / 4));
@@ -211,7 +228,7 @@ function renderDecisionMatrix(el, explanation) {
   el.innerHTML = `
     <p class="matrix-axis-label">Basket relevance: lower at the bottom, higher at the top</p>
     <div class="decision-matrix" role="group" aria-label="Decision matrix: direct product contribution by basket relevance">
-      ${quadrants.map((item) => `<button class="matrix-quadrant" type="button" data-quadrant="${item.key}" aria-pressed="false"><h4>${item.title}</h4><p>${item.description.split(". Potential")[0]}.</p><span class="tag">${item.title === "Strategic Support" ? "Vanilla paste shown here" : "Illustrative area"}</span></button>`).join("")}
+      ${quadrants.map((item, index) => `<button class="matrix-quadrant" type="button" data-quadrant="${item.key}" aria-pressed="false"><h4>${item.title}</h4><p>${item.description.split(". Potential")[0]}.</p><span class="matrix-marker">${["Vanilla bean paste · conditional", "Core baking supplies · illustrative", "Low-activity item · illustrative", "Profitable specialty tool · illustrative"][index]}</span></button>`).join("")}
     </div>
     <p class="matrix-axis-label">Direct product contribution: low on the left; high on the right →</p>`;
   const text = explanation || document.querySelector("[data-matrix-explanation]");
@@ -233,9 +250,63 @@ function renderScenarios(el) {
   ];
   const content = cards.map((card, index) => {
     const x = 12 + index * 250;
-    return `<g tabindex="0" role="img" aria-label="${card.name}: ${card.amount}, illustrative only"><title>${card.name}: ${card.amount}. ${card.text}. Scenario only, not a probability estimate.</title><rect x="${x}" y="12" width="236" height="196" rx="10" fill="#fff" stroke="${COLORS.grid}"/><circle cx="${x + 118}" cy="73" r="35" fill="${index === 0 ? COLORS.greenWash : index === 1 ? COLORS.amberWash : COLORS.redWash}" stroke="${card.color}" stroke-width="2"/><path d="M${x + 99} 68 h38 l-5 22 h-28 z M${x + 105} 68 l6-12 M${x + 132} 68 l-6-12" fill="none" stroke="${card.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="${x + 118}" y="132" text-anchor="middle" fill="${COLORS.ink}" font-size="13" font-weight="600">${card.name}</text><text x="${x + 118}" y="157" text-anchor="middle" fill="${COLORS.muted}" font-size="11">${card.text}</text><text x="${x + 118}" y="188" text-anchor="middle" fill="${card.color}" font-size="17" font-weight="700">${card.amount}</text></g>`;
+    return `<g tabindex="0" role="img" aria-label="${card.name}: ${card.amount}, illustrative only"><title>${card.name}: ${card.amount}. ${card.text}. Scenario only, not a probability estimate.</title><rect x="${x}" y="12" width="236" height="196" rx="10" fill="#fff" stroke="${COLORS.grid}"/><circle cx="${x + 118}" cy="73" r="35" fill="${index === 0 ? COLORS.greenWash : index === 1 ? COLORS.amberWash : COLORS.redWash}" stroke="${card.color}" stroke-width="2"/><path d="M${x + 99} 68 h38 l-5 22 h-28 z M${x + 105} 68 l6-12 M${x + 132} 68 l-6-12" fill="none" stroke="${card.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="${x + 118}" y="132" text-anchor="middle" style="fill:${COLORS.ink};font-size:13px;font-weight:600">${card.name}</text><text x="${x + 118}" y="157" text-anchor="middle" style="fill:${COLORS.muted};font-size:11px">${card.text}</text><text x="${x + 118}" y="188" text-anchor="middle" style="fill:${card.color};font-size:17px;font-weight:700">${card.amount}</text></g>`;
   }).join("");
   installSvg(el, `0 0 ${width} ${height}`, "Three possible customer responses to a product removal, with illustrative revenue loss scenarios of 8, 50, or 120 dollars", content);
+}
+
+function renderDecisionFlow(el) {
+  const width = 760;
+  const height = 450;
+  const steps = [
+    "Identify a\nslow-moving\nproduct",
+    "Assess direct\ncontribution",
+    "Review inventory\nand avoidable\ncomplexity",
+    "Examine basket\npatterns and\ncustomer needs",
+    "Assess substitution\nand financial\nsensitivity",
+    "Test a change\nwhere practical",
+  ];
+  const stepWidth = 105;
+  const gap = 19;
+  const startX = 10;
+  const boxes = steps.map((label, index) => {
+    const x = startX + index * (stepWidth + gap);
+    const lines = label.split("\n").map((line, lineIndex) =>
+      `<text x="${x + stepWidth / 2}" y="${66 + lineIndex * 16}" text-anchor="middle" style="fill:${COLORS.ink}">${line}</text>`
+    ).join("");
+    const connector = index < steps.length - 1
+      ? `<path d="M${x + stepWidth} 73 h${gap - 4} l-5-4 m5 4 l-5 4" fill="none" stroke="${COLORS.slate}" stroke-width="2"/>`
+      : "";
+    return `<g tabindex="0" role="img" aria-label="${label.replaceAll("\n", " ")}"><title>${label.replaceAll("\n", " ")}</title><rect x="${x}" y="28" width="${stepWidth}" height="90" rx="8" fill="${index === 3 ? COLORS.amberWash : "#fff"}" stroke="${index === 3 ? COLORS.amber : COLORS.grid}" stroke-width="1.5"/>${lines}</g>${connector}`;
+  }).join("");
+  const actions = [
+    "Retain",
+    "Reduce inventory",
+    "Change replenishment",
+    "Consolidate similar items",
+    "Offer special order",
+    "Run a controlled test",
+    "Discontinue",
+  ];
+  const actionNodes = actions.map((action, index) => {
+    const row = index < 4 ? 0 : 1;
+    const col = row === 0 ? index : index - 4;
+    const cellWidth = row === 0 ? 174 : 232;
+    const x = row === 0 ? 14 + col * 183 : 60 + col * 244;
+    const y = row === 0 ? 324 : 376;
+    return `<g tabindex="0" role="img" aria-label="Possible managerial action: ${action}"><title>Possible action requiring managerial review: ${action}</title><rect x="${x}" y="${y}" width="${cellWidth}" height="36" rx="18" fill="#fff" stroke="${COLORS.blue}" stroke-width="1.4"/><text x="${x + cellWidth / 2}" y="${y + 23}" text-anchor="middle" style="fill:${COLORS.blueDeep}" font-size="12">${action}</text></g>`;
+  }).join("");
+  const content = `${boxes}
+    <path d="M382 120 v32" fill="none" stroke="${COLORS.slate}" stroke-width="2"/>
+    <path d="M376 147 l6 8 6-8" fill="none" stroke="${COLORS.slate}" stroke-width="2"/>
+    <rect x="185" y="157" width="390" height="72" rx="9" fill="${COLORS.blueWash}" stroke="#c9d9e9" stroke-width="1.5"/>
+    <text x="380" y="184" text-anchor="middle" style="fill:${COLORS.blueDeep}" font-size="14" font-weight="600">Managerial judgment</text>
+    <text x="380" y="206" text-anchor="middle">Combine evidence, customer context, operations, and uncertainty.</text>
+    <path d="M380 229 v27 M380 256 H96 M380 256 H660 M96 256 v42 M279 256 v42 M462 256 v42 M645 256 v42" fill="none" stroke="${COLORS.slate}" stroke-width="1.5"/>
+    <path d="M90 291 l6 8 6-8 M273 291 l6 8 6-8 M456 291 l6 8 6-8 M639 291 l6 8 6-8" fill="none" stroke="${COLORS.slate}" stroke-width="1.5"/>
+    <text x="380" y="283" text-anchor="middle" style="fill:${COLORS.muted}" font-size="11">Possible next steps, not automatic recommendations</text>
+    ${actionNodes}`;
+  installSvg(el, `0 0 ${width} ${height}`, "Decision flow from identifying a slow-moving item through financial and customer analysis to seven possible managerial actions", content);
 }
 
 function readFinancialValues() {
@@ -250,6 +321,15 @@ function readFinancialValues() {
 }
 
 function financialError(values) {
+  const emptyInput = [
+    ["#direct-revenue", "Annual direct product revenue"],
+    ["#other-revenue", "Associated annual other-product revenue"],
+    ["#direct-margin", "Direct product contribution margin"],
+    ["#other-margin", "Other-product contribution margin"],
+    ["#avoidable-savings", "Annual avoidable cost savings"],
+    ["#sales-loss", "Estimated associated sales lost"],
+  ].find(([selector]) => document.querySelector(selector).value.trim() === "");
+  if (emptyInput) return `${emptyInput[1]} is required.`;
   const fields = [
     ["Annual direct product revenue", values.directRevenue, 0, Infinity],
     ["Associated annual other-product revenue", values.otherRevenue, 0, Infinity],
@@ -295,7 +375,7 @@ function renderWaterfall(el, values, result) {
     const topY = Math.min(y(step.start), y(step.end));
     const barHeight = Math.max(2, Math.abs(y(step.start) - y(step.end)));
     const labelLines = step.label.split("\n").map((line, lineIndex) => svgText(x + barWidth / 2, height - bottom + 18 + lineIndex * 14, line));
-    return `<rect x="${x}" y="${topY}" width="${barWidth}" height="${barHeight}" rx="3" fill="${step.color}" tabindex="0" role="img" aria-label="${step.label.replace("\n", " ")}: ${money(step.amount)}"><title>${step.label.replace("\n", " ")}: ${money(step.amount)}</title></rect>${svgText(x + barWidth / 2, topY - 8, money(step.amount), "middle", `fill="${step.color}" font-weight="600"`)}${labelLines}`;
+    return `<rect x="${x}" y="${topY}" width="${barWidth}" height="${barHeight}" rx="3" fill="${step.color}" tabindex="0" role="img" aria-label="${step.label.replace("\n", " ")}: ${money(step.amount)}"><title>${step.label.replace("\n", " ")}: ${money(step.amount)}</title></rect>${svgText(x + barWidth / 2, topY - 8, money(step.amount), "middle", `style="fill:${step.color};font-weight:600"`)}${labelLines}`;
   }).join("");
   const content = `
     <line x1="${left}" x2="${width - right}" y1="${zero}" y2="${zero}" stroke="#8b96a2" stroke-dasharray="5 4"/>
@@ -335,6 +415,7 @@ function renderSensitivity(el, values, result, breakEven) {
         ? 1
         : Math.max(0, Math.min(1, breakEven));
   const favorableWidth = plotWidth * favorableShare;
+  const favorableX = x(favorableShare * 100);
   const favorableRegion = favorableWidth > 0
     ? `<rect x="${left}" y="${top}" width="${favorableWidth}" height="${plotHeight}" fill="${COLORS.greenWash}"/>`
     : "";
@@ -360,8 +441,8 @@ function renderSensitivity(el, values, result, breakEven) {
     ${marker}
     <line x1="${x(currentLoss)}" x2="${x(currentLoss)}" y1="${y(currentImpact)}" y2="${height - bottom}" stroke="${COLORS.blueDeep}" stroke-dasharray="4 4"/>
     <circle cx="${x(currentLoss)}" cy="${y(currentImpact)}" r="7" fill="${currentImpact >= 0 ? COLORS.green : COLORS.red}" stroke="#fff" stroke-width="2"><title>Current assumption: ${percent(currentLoss)} associated sales lost; estimated annual profit impact ${money(currentImpact)}</title></circle>
-    ${svgText(left + 10, top + 18, "Potentially favorable", "start", `fill="${COLORS.green}" font-weight="600"`)}
-    ${svgText(width - right - 10, height - bottom - 10, "Potentially unfavorable", "end", `fill="${COLORS.red}" font-weight="600"`)}
+    ${svgText(left + 10, top + 18, "Potentially favorable", "start", `style="fill:${COLORS.green};font-weight:600"`)}
+    ${svgText(width - right - 10, height - bottom - 10, "Potentially unfavorable", "end", `style="fill:${COLORS.red};font-weight:600"`)}
     ${svgText(width / 2, height - 10, "Associated other-product sales lost")}
     <text x="18" y="${top + plotHeight / 2}" text-anchor="middle" transform="rotate(-90 18 ${top + plotHeight / 2})">Estimated annual profit impact</text>`;
   installSvg(el, `0 0 ${width} ${height}`, "Sensitivity line showing modeled profit impact as associated other-product sales lost rises from zero to one hundred percent", content);
@@ -413,6 +494,13 @@ function updateFinancial(data) {
 }
 
 function mountFinancial(data) {
+  const defaults = data.financialDefaults;
+  document.querySelector("#direct-revenue").value = defaults.directRevenue;
+  document.querySelector("#other-revenue").value = defaults.otherRevenue;
+  document.querySelector("#direct-margin").value = defaults.directMargin;
+  document.querySelector("#other-margin").value = defaults.otherMargin;
+  document.querySelector("#avoidable-savings").value = defaults.avoidableSavings;
+  document.querySelector("#sales-loss").value = defaults.associatedSalesLost;
   const controls = document.querySelectorAll("#direct-revenue, #other-revenue, #direct-margin, #other-margin, #avoidable-savings, #sales-loss");
   controls.forEach((control) => control.addEventListener("input", () => updateFinancial(data)));
   document.querySelector("[data-reset-financial]").addEventListener("click", () => {
@@ -520,7 +608,7 @@ function renderHeatmap(el, values) {
     const interpretation = i === j ? `${value} transactions contain Product ${productLabels[i]}` : `${value} transactions contain both Product ${productLabels[i]} and Product ${productLabels[j]}`;
     return `<td data-level="${level}" data-diagonal="${i === j}" tabindex="0" title="${interpretation}" aria-label="${interpretation}">${value}</td>`;
   }).join("")}</tr>`).join("");
-  el.innerHTML = `<div class="table-scroll"><table class="heatmap"><caption>Co-occurrence counts from the editable example matrix</caption>${header}<tbody>${body}</tbody></table></div><p class="field-help">Diagonal cells show individual product counts; off-diagonal cells show joint transaction counts.</p>`;
+  el.innerHTML = `<div class="table-scroll" aria-live="polite"><table class="heatmap"><caption>Co-occurrence counts from the editable example matrix</caption>${header}<tbody>${body}</tbody></table></div><p class="field-help">Diagonal cells show individual product counts; off-diagonal cells show joint transaction counts.</p>`;
 }
 
 function renderDashboard(el, rows) {
@@ -534,7 +622,7 @@ function renderDashboard(el, rows) {
       <thead><tr>${[
         ["product", "Product", "text"], ["annualRevenue", "Annual revenue", "number"], ["directContribution", "Direct contribution", "number"], ["baskets", "Associated baskets", "number"], ["associatedOtherRevenue", "Associated other-product revenue", "number"], ["multiplier", "Associated Revenue Multiplier", "number"], ["associatedContribution", "Associated other-product contribution at 40% margin", "number"], ["avoidableCosts", "Avoidable costs", "number"], ["action", "Potential action (review required)", "text"],
       ].map(([key, label]) => `<th scope="col" data-sort="${key}" aria-sort="none"><button type="button">${label}</button></th>`).join("")}</tr></thead>
-      <tbody data-dashboard-rows></tbody>
+    <tbody data-dashboard-rows aria-live="polite"></tbody>
     </table></div>
     <p class="field-help">The contribution column is associated other-product contribution, not incremental contribution. Revenue multiplier is descriptive and is not a standalone ranking criterion.</p>
     <div class="chart-frame"><div data-dashboard-scatter></div></div>`;
@@ -578,7 +666,7 @@ function renderDashboardScatter(el, rows) {
   const maxY = Math.max(1, ...rows.map((row) => row.associatedOtherRevenue * 0.4));
   const x = (value) => left + (value / maxX) * (width - left - right);
   const y = (value) => top + (1 - value / maxY) * (height - top - bottom);
-  const points = rows.map((row) => `<circle cx="${x(row.directContribution)}" cy="${y(row.associatedOtherRevenue * 0.4)}" r="7" fill="${row.product === "Specialty vanilla bean paste" ? COLORS.amber : COLORS.blue}" tabindex="0"><title>${row.product}: direct contribution ${money(row.directContribution)}; associated other-product contribution ${money(row.associatedOtherRevenue * 0.4)} at modeled 40% margin, not incremental contribution</title></circle>`).join("");
+  const points = rows.map((row) => `<circle cx="${x(row.directContribution)}" cy="${y(row.associatedOtherRevenue * 0.4)}" r="7" fill="${row.product === "Specialty vanilla bean paste" ? COLORS.amber : COLORS.blue}" tabindex="0" aria-label="${row.product}: direct contribution ${money(row.directContribution)}; associated other-product contribution ${money(row.associatedOtherRevenue * 0.4)} at modeled 40% margin, not incremental contribution"><title>${row.product}: direct contribution ${money(row.directContribution)}; associated other-product contribution ${money(row.associatedOtherRevenue * 0.4)} at modeled 40% margin, not incremental contribution</title></circle>`).join("");
   const grid = [0, 0.25, 0.5, 0.75, 1].map((fraction) => {
     const xv = maxX * fraction;
     const yv = maxY * fraction;
@@ -619,6 +707,7 @@ async function start() {
     const matrixExplanation = document.querySelector("[data-matrix-explanation]");
     mount("decision-matrix", (element) => renderDecisionMatrix(element, matrixExplanation));
     mount("scenarios", renderScenarios);
+    mount("decision-flow", renderDecisionFlow);
     if (document.querySelector('[data-visual="financial-calculator"]')) mountFinancial(data);
     mount("association-explorer", renderAssociation);
     matrixRows = data.transactionMatrix.rows.map((row) => [...row]);

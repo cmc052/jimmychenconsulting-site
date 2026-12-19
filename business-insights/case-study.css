@@ -1039,3 +1039,32 @@
     transition-duration: .01ms !important;
   }
 }
+
+.case-study .stat-icon {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-bottom: .45rem;
+  fill: none;
+  stroke: var(--case-blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.case-study .matrix-marker {
+  display: inline-flex;
+  margin-top: .45rem;
+  padding: .25rem .45rem;
+  border: 1px solid #dce2e8;
+  border-radius: 999px;
+  background: #fff;
+  color: #536171;
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+.case-study .bar-segment--tail,
+.case-study .bar-segment--top {
+  color: #fff;
+}
