@@ -1,0 +1,465 @@
+<section class="case-opening" aria-label="Case introduction">
+  <p class="lede">What if some of the products that contribute the least to your sales are quietly contributing to the success of your business?</p>
+  <p>A conventional sales analysis might suggest eliminating slow-moving merchandise. But when we examine how customers actually shop, the answer becomes considerably more complicated.</p>
+  <p>This illustrative business case explores the hidden relationships within a retailer's product assortment and demonstrates why a seemingly insignificant product may deserve a second look.</p>
+  <p class="fictional-notice"><strong>Illustrative case.</strong> Inspired by professional experience in retail product assortment analysis. The business, individuals, circumstances, and numerical data presented here are fictional and are used for illustrative purposes.</p>
+</section>
+
+<nav class="article-toc" aria-label="Article contents">
+  <h2>In this case</h2>
+  <ol>
+    <li><a href="#chapter-1">A problem hiding in plain sight</a></li>
+    <li><a href="#chapter-2">The discovery</a></li>
+    <li><a href="#chapter-3">The hidden cost of complexity</a></li>
+    <li><a href="#chapter-4">The product nobody cared about</a></li>
+    <li><a href="#chapter-5">Looking beyond individual sales</a></li>
+    <li><a href="#chapter-6">Not all slow-moving products are alike</a></li>
+    <li><a href="#chapter-7">Association is not causation</a></li>
+    <li><a href="#chapter-8">An interactive discontinuation decision</a></li>
+    <li><a href="#chapter-9">A better question</a></li>
+    <li><a href="#chapter-10">The managerial takeaway</a></li>
+    <li><a href="#behind-the-analytics">Behind the Analytics</a></li>
+  </ol>
+</nav>
+
+<section class="chapter" id="chapter-1">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">01</span><h2>A Problem Hiding in Plain Sight</h2></div>
+  <p>It was a Monday morning when Sarah Mitchell, the owner of a regional specialty retailer called Willow Creek Market, opened her monthly sales report.</p>
+  <p>Sales were growing. Customers were coming through the doors. Her three stores had developed a loyal customer base over the past decade.</p>
+  <p>Yet something was bothering her. Her stores seemed increasingly crowded with merchandise. Employees were spending more time receiving shipments, counting inventory, updating prices, and searching for products. Her purchasing manager was struggling to keep track of nearly 5,000 different items.</p>
+  <p>Meanwhile, profitability was not improving nearly as much as sales.</p>
+  <p>During a management meeting, Sarah asked a seemingly simple question:</p>
+  <blockquote><p>“Do we really need to carry everything we sell?”</p></blockquote>
+  <p>Nobody had a convincing answer. Her purchasing manager argued that customers appreciated the variety. Her store managers complained that too many products were competing for limited shelf space. Her accountant pointed out that a considerable amount of cash was tied up in inventory.</p>
+  <p>Everyone had a different opinion, but nobody had examined the data systematically.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-1-title">
+    <span class="figure-number">VISUAL 01</span>
+    <h3 class="figure-title" id="figure-1-title">Willow Creek Market at a Glance</h3>
+    <p class="figure-description">A fictional specialty retailer created for this illustrative case.</p>
+    <div class="stat-grid at-a-glance" aria-label="Willow Creek Market case assumptions">
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10V6l7-3 7 3v4M5 10v10h14V10M9 20v-6h6v6"/></svg><span class="stat-value">3</span><span class="stat-label">Retail locations</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8ZM8 8l4-5 4 5M8 12v4M12 12v4M16 12v4"/></svg><span class="stat-value">5,000</span><span class="stat-label">Unique products</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M7 13h3M14 13h3M7 17h3"/></svg><span class="stat-value">12</span><span class="stat-label">Months of transaction history</span></div>
+      <div class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 2h8"/></svg><span class="stat-value">10</span><span class="stat-label">Years in business</span></div>
+    </div>
+    <figcaption>Willow Creek Market is a fictional retailer created for this illustrative case.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-2">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">02</span><h2>The Discovery</h2></div>
+  <p>An analysis of twelve months of transaction data revealed something remarkable. Approximately 20% of the retailer's products generated 80% of its sales revenue.</p>
+  <p>At the other end of the spectrum, half of its products collectively generated only 5% of annual revenue. These were the products that rarely appeared on sales reports, received little managerial attention, and quietly occupied shelf space throughout the stores.</p>
+  <p>Individually, they seemed insignificant. Collectively, however, they represented thousands of purchasing, receiving, stocking, pricing, and inventory management decisions.</p>
+  <p>Sarah thought she had finally found the answer. “Why don't we just stop carrying the products that barely sell?”</p>
+  <p>It was a reasonable question. But the next stage of the analysis suggested that the answer might not be so simple.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-2-title">
+    <span class="figure-number">VISUAL 02</span>
+    <h3 class="figure-title" id="figure-2-title">5,000 Products. Where Does the Revenue Come From?</h3>
+    <p class="figure-description">Cumulative revenue as products are ranked from highest to lowest annual revenue.</p>
+    <div class="chart-frame"><div class="visual-mount" data-visual="pareto" aria-live="polite"></div></div>
+    <details class="data-table-details">
+      <summary>View the illustrative chart data</summary>
+      <div class="table-scroll"><table>
+        <caption>Supplied cumulative product and revenue percentages</caption>
+        <thead><tr><th scope="col">Products, cumulative</th><th scope="col">Revenue, cumulative</th></tr></thead>
+        <tbody>
+          <tr><td>0%</td><td>0%</td></tr><tr><td>5%</td><td>45%</td></tr><tr><td>10%</td><td>65%</td></tr><tr><td>20%</td><td>80%</td></tr>
+          <tr><td>30%</td><td>87%</td></tr><tr><td>40%</td><td>92%</td></tr><tr><td>50%</td><td>95%</td></tr><tr><td>60%</td><td>96.5%</td></tr>
+          <tr><td>70%</td><td>97.7%</td></tr><tr><td>80%</td><td>98.7%</td></tr><tr><td>90%</td><td>99.5%</td></tr><tr><td>100%</td><td>100%</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <figcaption>Illustrative cumulative sales distribution. The top 1,000 products account for 80% of sales revenue; the bottom 2,500 account for 5%. These are illustrative assumptions, not a measured retailer dataset.</figcaption>
+  </figure>
+
+  <figure class="case-figure" aria-labelledby="figure-3-title">
+    <span class="figure-number">VISUAL 03</span>
+    <h3 class="figure-title" id="figure-3-title">The Long Tail of Retail Products</h3>
+    <p class="figure-description">An illustrative descending distribution derived from the supplied cumulative revenue anchors.</p>
+    <div class="chart-frame"><div class="visual-mount" data-visual="long-tail"></div></div>
+    <p class="method-note">A long tail is not necessarily a problem. A diverse assortment can help a retailer serve niche customer needs. However, a large number of low-selling products may also create inventory investment, operational complexity, and additional administrative work.</p>
+    <figcaption>Generated illustration only. This is not an actual retailer's product-level dataset.</figcaption>
+  </figure>
+
+  <aside class="reader-reflection">
+    <h3>If you were Sarah, would you consider eliminating some of these 2,500 products?</h3>
+    <div class="choice-list" role="group" aria-label="Choose an initial response">
+      <button class="choice" type="button" data-reflection-choice="eliminate" aria-pressed="false">Yes, eliminate many</button>
+      <button class="choice" type="button" data-reflection-choice="preserve" aria-pressed="false">No, preserve variety</button>
+      <button class="choice" type="button" data-reflection-choice="more" aria-pressed="false">I need more information</button>
+    </div>
+    <p class="choice-feedback" data-reflection-feedback aria-live="polite">There is no objectively correct choice based on these figures alone.</p>
+    <p class="figure-caption">Your selection stays in this browser. No vote or personal information is collected or transmitted.</p>
+  </aside>
+</section>
+
+<section class="chapter" id="chapter-3">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">03</span><h2>The Hidden Cost of Complexity</h2></div>
+  <p>Sales revenue was only one part of the story. Every product in Willow Creek Market's assortment required some level of attention. Someone had to purchase it, receive it, assign it a location, maintain its product information, monitor inventory levels, update prices, and occasionally investigate discrepancies.</p>
+  <p>A product that sold only a handful of units each year could still require many of the same administrative processes as a product that sold hundreds. The management team began examining how the company's resources were distributed across its product assortment.</p>
+  <p>The illustrative comparison below makes a second imbalance visible.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-4-title">
+    <span class="figure-number">VISUAL 04</span>
+    <h3 class="figure-title" id="figure-4-title">The Cost of Assortment Complexity</h3>
+    <p class="figure-description">Illustrative share of products and resources by assortment tier.</p>
+    <div class="chart-frame"><div class="visual-mount" data-visual="complexity"></div></div>
+    <div class="legend chart-legend" aria-label="Product groups">
+      <span class="legend-item"><span class="legend-swatch"></span>Top 20%</span>
+      <span class="legend-item"><span class="legend-swatch legend-swatch--middle"></span>Middle 30%</span>
+      <span class="legend-item"><span class="legend-swatch legend-swatch--tail"></span>Bottom 50%</span>
+    </div>
+    <p class="finding-callout"><strong>The bottom half of the product assortment generates only 5% of revenue, yet accounts for 25% of inventory investment and 40% of product administration hours in this illustrative example.</strong></p>
+    <p>The financial burden of carrying a product extends beyond its purchasing cost. Inventory occupies space, ties up working capital, creates replenishment decisions, and consumes employee attention.</p>
+    <p>However, administration hours and inventory investment are not automatically equivalent to avoidable costs. Eliminating a product only creates a financial benefit when resources can actually be saved or redeployed productively.</p>
+    <details class="data-table-details">
+      <summary>View percentages by product group</summary>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Top 20%</th><th scope="col">Middle 30%</th><th scope="col">Bottom 50%</th></tr></thead>
+        <tbody><tr><th scope="row">Products</th><td>20%</td><td>30%</td><td>50%</td></tr><tr><th scope="row">Sales revenue</th><td>80%</td><td>15%</td><td>5%</td></tr><tr><th scope="row">Inventory investment</th><td>50%</td><td>25%</td><td>25%</td></tr><tr><th scope="row">Administration hours</th><td>30%</td><td>30%</td><td>40%</td></tr></tbody>
+      </table></div>
+    </details>
+    <figcaption>Illustrative percentage allocation; operational effort is not assumed to translate directly into avoidable cash savings.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-4">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">04</span><h2>The Product Nobody Cared About</h2></div>
+  <p>Among the thousands of slow-moving products was a small jar of specialty vanilla bean paste. It sold only 24 units throughout the entire year. At $8 per unit, it generated just $192 in annual revenue.</p>
+  <p>For a regional retailer carrying thousands of products, it appeared almost irrelevant. It seemed like an obvious candidate for discontinuation.</p>
+  <p>Instead of examining the product in isolation, the analysis looked at the complete shopping baskets in which it appeared. The 24 units had been purchased across 24 transactions representing a combined $2,880 in sales, including the ingredient itself.</p>
+  <p>Customers purchasing this particular ingredient frequently purchased other baking supplies, kitchen accessories, specialty foods, and seasonal merchandise during the same visit.</p>
+  <p>Could some customers have chosen Willow Creek Market because they knew they could find everything they needed in one place? If the store stopped carrying the ingredient, would those customers simply purchase it elsewhere? Or would some take their entire shopping basket to a competitor?</p>
+  <p>The transaction data could not answer those questions conclusively. But it revealed a possibility that the original sales analysis had overlooked: a product that appeared insignificant on its own might contribute to a much larger customer relationship.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-5-title">
+    <span class="figure-number">VISUAL 05</span>
+    <h3 class="figure-title" id="figure-5-title">The $8 Product Inside a $120 Shopping Basket</h3>
+    <p class="figure-description">Illustrative average basket composition across 24 associated transactions.</p>
+    <div class="visual-mount" data-visual="basket" role="img" aria-label="Illustrative basket: eight dollars of vanilla paste and 112 dollars of other merchandise"></div>
+    <figcaption>This is an illustrative average basket composition, not a representation of an individual observed transaction.</figcaption>
+  </figure>
+
+  <figure class="case-figure" aria-labelledby="figure-6-title">
+    <span class="figure-number">VISUAL 06</span>
+    <h3 class="figure-title" id="figure-6-title">Direct Revenue versus Associated Basket Revenue</h3>
+    <p class="figure-description">Annual sales in the illustrative example. Association does not establish causality.</p>
+    <div class="visual-mount" data-visual="basket-revenue"></div>
+    <p class="finding-callout"><strong>For every $1 of direct revenue generated by this specialty ingredient, another $14 of merchandise was purchased in the same transactions.</strong></p>
+    <p>This is a descriptive association. It is not evidence that the specialty ingredient generated or caused the other sales.</p>
+    <figcaption>$192 direct revenue + $2,688 associated other-product revenue = $2,880 total associated basket revenue.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-5">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">05</span><h2>Looking Beyond Individual Product Sales</h2></div>
+  <p>How can a retailer determine whether a seemingly insignificant product plays a meaningful role in sales of other products? Several analytical methodologies can help uncover hidden relationships.</p>
+  <ul>
+    <li><strong>Correlation analysis</strong> examines whether product purchase indicators tend to move together across transactions.</li>
+    <li><strong>Market basket analysis and association rules</strong> identify purchasing patterns using support, confidence, and lift.</li>
+    <li><strong>Product network analysis</strong> views the assortment as an interconnected system and helps identify relationships worth further examination.</li>
+    <li><strong>Basket contribution analysis</strong> adds financial context beyond direct product revenue.</li>
+    <li><strong>Controlled experiments and causal analysis</strong> investigate how behavior changes when availability changes.</li>
+  </ul>
+  <p>Each method provides a different perspective. Together, they can help retailers move beyond evaluating products solely on individual sales performance. But products purchased together do not necessarily cause one another to be purchased. Identifying a relationship is the beginning of the investigation, not the end.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-7-title">
+    <span class="figure-number">VISUAL 07</span>
+    <h3 class="figure-title" id="figure-7-title">The Hidden Relationships Within a Product Assortment</h3>
+    <p class="figure-description">A conceptual network. Node size indicates illustrative annual revenue; line width represents illustrative association strength.</p>
+    <div class="chart-frame"><div class="visual-mount" data-visual="network"></div></div>
+    <div class="legend chart-legend" aria-label="Network legend">
+      <span class="legend-item"><span class="legend-swatch"></span>Regular product</span>
+      <span class="legend-item"><span class="legend-swatch legend-swatch--tail"></span>Low-revenue specialty product</span>
+      <span class="legend-item">Larger node = higher illustrative revenue</span>
+      <span class="legend-item">Thicker edge = stronger illustrative association</span>
+    </div>
+    <p>A product with relatively low direct revenue may occupy an interesting position within a broader assortment. Network analysis can help identify relationships worth investigating, but additional evidence is necessary before concluding that a product is strategically indispensable.</p>
+    <figcaption>Conceptual illustration only. Connections were not estimated from actual client transactions and do not establish causal relationships.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-6">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">06</span><h2>Not All Slow-Moving Products Are Created Equal</h2></div>
+  <p>Further analysis revealed that some low-selling products were frequently purchased alongside profitable merchandise. Others showed little evidence of such relationships.</p>
+  <p>Some required considerable shelf space and had expensive minimum order quantities. Others occupied very little space and could be replenished inexpensively. Some were seasonal. Others served a small but loyal customer segment.</p>
+  <p>Treating all slow-moving products as equally undesirable would ignore these differences. The challenge was no longer simply identifying which products sold the least. It was determining which products created sufficient value to justify the resources required to carry them.</p>
+
+  <figure class="case-figure" aria-labelledby="figure-8-title">
+    <span class="figure-number">VISUAL 08</span>
+    <h3 class="figure-title" id="figure-8-title">Product Assortment Decision Matrix</h3>
+    <p class="figure-description">A proposed conceptual screening framework—not an empirically validated industry model.</p>
+    <div class="visual-mount" data-visual="decision-matrix"></div>
+    <p class="matrix-explanation" data-matrix-explanation aria-live="polite">Select a quadrant for a short explanation of potential actions.</p>
+    <p class="method-note">Inventory costs, operational complexity, substitution, seasonality, customer needs, and supplier requirements should also be considered before a final decision.</p>
+    <figcaption>The specialty ingredient is shown as a potential Strategic Support candidate, conditional on further investigation of basket relevance.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-7">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">07</span><h2>Association Is Not Causation</h2></div>
+  <p>There was still an important question that the available transaction data could not answer: what would actually happen if Willow Creek Market stopped carrying the specialty ingredient?</p>
+  <p>Three customers might respond in three very different ways.</p>
+  <figure class="case-figure" aria-labelledby="figure-9-title">
+    <span class="figure-number">VISUAL 09</span>
+    <h3 class="figure-title" id="figure-9-title">Three Possible Customer Responses</h3>
+    <p class="figure-description">These scenarios are possibilities, not probability estimates.</p>
+    <div class="visual-mount" data-visual="scenarios"></div>
+    <div class="scenario-grid">
+      <article class="scenario-card"><h4>Scenario A: The Customer Stays</h4><p>The customer purchases the remaining merchandise as usual.</p><p><strong>$8 illustrative revenue lost</strong></p></article>
+      <article class="scenario-card"><h4>Scenario B: The Basket Shrinks</h4><p>The customer purchases some remaining merchandise, but skips certain related products.</p><p><strong>$50 illustrative revenue lost</strong></p></article>
+      <article class="scenario-card"><h4>Scenario C: The Customer Goes Elsewhere</h4><p>The customer chooses a competing retailer that offers everything needed.</p><p><strong>$120 illustrative revenue lost</strong></p></article>
+    </div>
+    <figcaption>Customer reactions are uncertain; the chart does not assign probabilities to them.</figcaption>
+  </figure>
+  <p>The fact that products are purchased together does not tell us which response is most likely. Some customers may readily substitute another product. Others may continue shopping at the store without purchasing the ingredient. Still others may change where they shop.</p>
+  <p>The appropriate managerial response is to recognize this uncertainty and evaluate how sensitive the decision is to different customer reactions.</p>
+</section>
+
+<section class="chapter" id="chapter-8">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">08</span><h2>An Interactive Discontinuation Decision</h2></div>
+  <p>The following scenario model helps readers examine the financial consequences of removing a slow-moving product. Change the assumptions to see how the estimated annual profit impact and break-even point respond.</p>
+
+  <section class="calculator" aria-labelledby="calculator-title" data-visual="financial-calculator">
+    <h3 id="calculator-title">Should You Discontinue This Product?</h3>
+    <p class="figure-description">A scenario tool, not a forecast or guarantee of actual financial outcomes.</p>
+    <div class="calculator-grid">
+      <div class="calculator-inputs">
+        <div class="field"><label for="direct-revenue">Annual direct product revenue ($)</label><input id="direct-revenue" name="directRevenue" type="number" min="0" step="0.01" value="192"><span class="field-help">Sales from the item being considered, before contribution margin.</span></div>
+        <div class="field"><label for="other-revenue">Associated annual other-product revenue ($)</label><input id="other-revenue" name="otherRevenue" type="number" min="0" step="0.01" value="2688"><span class="field-help">Other merchandise purchased in the same associated baskets; this is not causal revenue.</span></div>
+        <div class="field"><label for="direct-margin">Direct product contribution margin (%)</label><input id="direct-margin" name="directMargin" type="number" min="0" max="100" step="0.1" value="35"><span class="field-help">The share of direct revenue remaining after variable product costs.</span></div>
+        <div class="field"><label for="other-margin">Other-product contribution margin (%)</label><input id="other-margin" name="otherMargin" type="number" min="0" max="100" step="0.1" value="40"><span class="field-help">The modeled contribution margin on associated other-product revenue.</span></div>
+        <div class="field"><label for="avoidable-savings">Annual avoidable cost savings ($)</label><input id="avoidable-savings" name="avoidableSavings" type="number" min="0" step="0.01" value="180"><span class="field-help">Only costs that would genuinely be avoided or redeployed productively belong here.</span></div>
+        <div class="field field--range"><label for="sales-loss">Estimated associated other-product sales lost <output id="sales-loss-output" for="sales-loss">15%</output></label><input id="sales-loss" name="associatedSalesLost" type="range" min="0" max="100" step="1" value="15"><span class="field-help">A scenario assumption, not a measured causal effect.</span></div>
+        <p class="input-error" data-financial-error role="alert" hidden></p>
+      </div>
+      <div class="calculator-result">
+        <span class="result-label">Estimated annual profit impact</span>
+        <strong class="result-value" data-profit-impact aria-live="polite">−$48.48</strong>
+        <p class="result-interpretation" data-profit-interpretation>Discontinuation is financially unfavorable under these assumptions.</p>
+        <ul class="calculation-breakdown">
+          <li><span>Avoidable cost savings</span><span data-savings-value>$180.00</span></li>
+          <li><span>Lost direct contribution</span><span data-direct-loss>−$67.20</span></li>
+          <li><span>Lost associated contribution</span><span data-associated-loss>−$161.28</span></li>
+        </ul>
+        <p class="break-even-note" data-break-even>Break-even associated sales loss: 10.49%.</p>
+        <button class="reset-button" type="button" data-reset-financial>Reset to Illustrative Example</button>
+      </div>
+    </div>
+    <figure class="case-figure" aria-labelledby="figure-10-title">
+      <span class="figure-number">VISUAL 10</span>
+      <h4 class="figure-title" id="figure-10-title">Financial Impact Waterfall</h4>
+      <p class="figure-description">How modeled savings and contribution losses combine into a net annual impact.</p>
+      <div class="chart-frame"><div class="visual-mount" data-visual="waterfall" aria-label="Financial impact waterfall"></div></div>
+    </figure>
+    <figure class="case-figure" aria-labelledby="figure-11-title">
+      <span class="figure-number">VISUAL 11</span>
+      <h4 class="figure-title" id="figure-11-title">How Sensitive Is the Decision to Customer Behavior?</h4>
+      <p class="figure-description">The chart updates as the modeled percentage of associated other-product sales lost changes.</p>
+      <div class="chart-frame"><div class="visual-mount" data-visual="sensitivity" aria-label="Sensitivity to associated sales lost"></div></div>
+    </figure>
+    <p class="assumption-note">This simplified model assumes no substitution for the discontinued product, constant contribution margins, no significant change in other prices or costs, and genuinely avoidable annual cost savings. The estimated loss of associated sales is a scenario assumption, not a measured causal effect. Inventory liquidation, implementation expenses, and other one-time costs are excluded.</p>
+    <noscript><p class="method-note">The default calculation is shown above. The editable scenario controls and charts require JavaScript; the initial result is −$48.48 with a break-even associated sales loss of approximately 10.49%.</p></noscript>
+  </section>
+</section>
+
+<section class="chapter" id="chapter-9">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">09</span><h2>A Better Question</h2></div>
+  <p>Sarah's original question was: “Which products should we stop carrying?”</p>
+  <p>After examining the data, she began asking a different question:</p>
+  <blockquote><p>“Which products contribute enough value to our business to justify their complexity?”</p></blockquote>
+  <p>Rather than immediately eliminating hundreds of products, the management team could evaluate candidates individually, considering profitability, inventory investment, customer purchasing patterns, supplier requirements, shelf space, and operational complexity.</p>
+  <p>For some products, discontinuation might be appropriate. For others, reducing inventory levels, changing replenishment practices, consolidating similar items, or offering special-order options might make more sense. Some seemingly insignificant products might deserve to remain exactly where they were.</p>
+  <figure class="case-figure" aria-labelledby="figure-12-title">
+    <span class="figure-number">VISUAL 12</span>
+    <h3 class="figure-title" id="figure-12-title">From Analysis to Managerial Action</h3>
+    <p class="figure-description">A structured investigation supports judgment; no single threshold determines the final choice.</p>
+    <div class="chart-frame"><div class="visual-mount" data-visual="decision-flow"></div></div>
+    <figcaption>Possible actions include retain, reduce inventory, change replenishment, consolidate, offer special order, test a limited removal, or discontinue.</figcaption>
+  </figure>
+</section>
+
+<section class="chapter" id="chapter-10">
+  <div class="chapter-heading"><span class="chapter-number" aria-hidden="true">10</span><h2>The Managerial Takeaway</h2></div>
+  <p>Data analytics is not simply about identifying the products that sell the most or the least. It is about understanding how individual products contribute to the performance of the entire business.</p>
+  <p>Sometimes, the most valuable outcome of an analysis is not an immediate answer, but a better question. Before removing a product from your assortment, consider not only what you might save, but also what you might lose.</p>
+  <blockquote class="pull-quote"><p>“Before removing a product from your shelves, ask yourself whether you are removing just a product, or potentially a reason for a customer to visit your store.”</p><cite>— Jimmy Chen</cite></blockquote>
+</section>
+
+<section class="behind-analytics" id="behind-the-analytics">
+  <h2>Behind the Analytics: How Can We Analyze the Basket Effect of Thousands of Products?</h2>
+  <p>The main article focuses on managerial insights. For readers interested in the analytical techniques behind these insights, the following sections introduce methods for investigating product assortment relationships, purchasing behavior, and the potential financial consequences of product removal.</p>
+  <details class="method-section">
+    <summary>1. Pareto Analysis and Product Classification</summary>
+    <div class="details-content">
+      <p>Products can be ranked by annual revenue, gross profit, contribution, inventory investment, or another decision-relevant measure. A practical procedure is:</p>
+      <ol><li>Aggregate transaction data by product.</li><li>Calculate annual product revenue or another selected measure.</li><li>Sort products in descending order.</li><li>Calculate cumulative product counts and cumulative revenue.</li><li>Convert both to percentages.</li><li>Identify concentration patterns and potential long-tail products.</li></ol>
+      <p>The familiar 80/20 relationship is an illustrative pattern, not a universal mathematical law. ABC inventory classification can also differ depending on whether it uses revenue, annual consumption value, contribution margin, or strategic importance.</p>
+      <p>In Excel, useful tools include <code>SUMIFS</code>, <code>SORT</code>, <code>RANK.EQ</code>, <code>XLOOKUP</code>, PivotTables, cumulative percentage calculations, and conditional formatting.</p>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>2. Pairwise Correlation Analysis</summary>
+    <div class="details-content">
+      <p>A transaction-level dataset can represent each product as a binary indicator: 1 if it appears in a transaction and 0 if it does not. For two binary purchase indicators, the Pearson correlation coefficient is equivalent to the phi coefficient.</p>
+      <p>Positive correlation may indicate complementary purchasing patterns; negative correlation may reflect substitution, different customer segments, or unrelated purchasing behavior. Correlation is symmetric and does not establish causation. Rare products can produce unstable estimates; monthly aggregate sales can confound co-purchasing with seasonality; and millions of product pairs create multiple-comparison concerns.</p>
+      <p>For 5,000 products, there are <strong>5,000 × 4,999 ÷ 2 = 12,497,500</strong> unique pairs. Computing every pair independently is not necessarily the most efficient approach.</p>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>3. Market Basket Analysis and Association Rules</summary>
+    <div class="details-content">
+      <p>This separate teaching example uses 10,000 hypothetical baskets; it is not the transaction dataset for Willow Creek Market's 24-unit specialty ingredient case. Suppose Product A is a specialty ingredient and Product B is premium flour.</p>
+      <div class="table-scroll"><table><caption>Standalone association-rule example</caption><thead><tr><th scope="col">Purchasing behavior</th><th scope="col">Baskets</th></tr></thead><tbody><tr><th scope="row">All transactions</th><td>10,000</td></tr><tr><th scope="row">Product A</th><td>100</td></tr><tr><th scope="row">Product B</th><td>500</td></tr><tr><th scope="row">Both A and B</th><td>40</td></tr></tbody></table></div>
+      <p>Support describes purchasing frequency; confidence describes conditional purchasing probability; lift compares observed co-purchasing frequency with the frequency expected under independence. Confidence is directional. Lift and correlation are symmetric. Lift above one indicates positive association for the measured pair, not incremental sales or causal influence. A high lift based on very few observations may be unreliable.</p>
+      <figure class="case-figure" aria-labelledby="figure-13-title">
+        <span class="figure-number">VISUAL 13</span><h3 class="figure-title" id="figure-13-title">Interactive Association Rule Explorer</h3>
+        <p class="figure-description">Edit transaction counts to recalculate support, confidence, lift, and the binary phi coefficient.</p>
+        <div class="visual-mount" data-visual="association-explorer"></div>
+        <figcaption>Counts must be nonnegative integers. Joint purchases must fall between max(0, A + B − N) and min(A, B).</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>4. Efficient Analysis of Thousands of Products</summary>
+    <div class="details-content">
+      <p>Algorithm choice depends on the analytical objective, dataset size, basket size, memory requirements, and desired itemset complexity.</p>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row">Apriori</th><td>Uses the downward-closure property to prune infrequent combinations before extending itemsets.</td></tr><tr><th scope="row">FP-Growth</th><td>Uses a compressed frequency-pattern tree to find frequent itemsets without explicitly generating every candidate.</td></tr><tr><th scope="row">ECLAT</th><td>Uses transaction-ID set intersections to identify frequent itemsets.</td></tr><tr><th scope="row">Sparse matrix multiplication</th><td>Computes pairwise product co-occurrence counts from a sparse transaction-product matrix.</td></tr></tbody></table></div>
+      <p>Frequent-itemset algorithms can exclude low-frequency products when minimum-support thresholds are too high. This matters when studying long-tail products. Sparse matrix multiplication is often a useful starting point for pairwise co-occurrence; frequent-itemset mining may suit higher-order combinations.</p>
+      <figure class="case-figure" aria-labelledby="figure-14-title">
+        <span class="figure-number">VISUAL 14</span><h3 class="figure-title" id="figure-14-title">Transaction-Product Matrix</h3>
+        <p class="figure-description">Each row is a transaction; each binary column indicates a product. Select a cell to toggle its example value.</p>
+        <div class="visual-mount" data-visual="transaction-matrix"></div>
+        <p class="matrix-explanation">For binary matrix <strong>X</strong>, the product co-occurrence matrix is <strong>C = XᵀX</strong>.</p>
+        <details class="data-table-details"><summary>View the default transaction matrix</summary><div class="table-scroll"><table><thead><tr><th scope="col">Transaction</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">T1</th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">T2</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">T3</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">T4</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">T5</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details>
+        <figcaption>This small teaching example is not a fabricated 5,000-product transaction dataset.</figcaption>
+      </figure>
+      <details><summary>MATLAB example: sparse product co-occurrence</summary>
+        <pre class="code-block"><code>% Each row is a transaction-product record.
+X = sparse(transactionIndex, productIndex, ...
+    ones(size(transactionIndex)), numTransactions, numProducts);
+
+% Make each product indicator binary within a transaction.
+X = spones(X);
+
+% Product co-occurrence counts and frequencies.
+C = X' * X;
+productFrequency = full(diag(C));
+
+% Extract pairs that co-occur at least once.
+[i, j, jointCount] = find(triu(C, 1));
+jointSupport = jointCount / numTransactions;
+confidenceIJ = jointCount ./ productFrequency(i);
+confidenceJI = jointCount ./ productFrequency(j);
+lift = (jointCount .* numTransactions) ./ ...
+    (productFrequency(i) .* productFrequency(j));
+
+associationResults = table(i, j, jointCount, ...
+    jointSupport, confidenceIJ, confidenceJI, lift);</code></pre>
+        <p>Indices must map to valid transaction and product identifiers. The extracted table includes observed co-occurring pairs; pairs that never occur together are not included, though they may matter when investigating substitution or negative associations. This code has not been run against an actual retailer dataset. Minimum observation counts and uncertainty assessment remain important.</p>
+      </details>
+      <figure class="case-figure" aria-labelledby="figure-15-title">
+        <span class="figure-number">VISUAL 15</span><h3 class="figure-title" id="figure-15-title">Product Co-Occurrence Heatmap</h3>
+        <p class="figure-description">The diagonal gives individual product counts; off-diagonal cells show joint transaction counts.</p>
+        <div class="visual-mount" data-visual="cooccurrence-heatmap"></div>
+        <details class="data-table-details"><summary>View the default co-occurrence matrix</summary><div class="table-scroll"><table class="heatmap"><thead><tr><th scope="col">Product</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">A</th><td>3</td><td>3</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">B</th><td>3</td><td>4</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">C</th><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">E</th><td>1</td><td>1</td><td>1</td><td>0</td><td>2</td></tr></tbody></table></div></details>
+        <figcaption>Cell values are recalculated from the editable binary transaction matrix above.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>5. Product Network Analysis</summary>
+    <div class="details-content">
+      <p>A product network represents items as nodes and measured purchasing associations as edges. Node attributes can include revenue, contribution, category, or inventory investment. Edge weights may represent lift, co-occurrence, confidence, or another explicitly defined measure.</p>
+      <ul><li><strong>Degree centrality</strong> counts meaningful purchasing connections.</li><li><strong>Weighted degree</strong> totals measured connection strengths.</li><li><strong>Betweenness centrality</strong> examines whether a product connects groups, subject to how network distances are defined.</li><li><strong>Community detection</strong> identifies groups with relatively strong internal purchasing relationships.</li></ul>
+      <p>Edge construction, minimum observation counts, and thresholds affect the network. Directional confidence may suit a directed graph; symmetric lift may suit an undirected graph. Network importance does not imply causality or economic indispensability. The main article's network drawing is conceptual, not an empirical client result.</p>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>6. Basket Contribution Analysis</summary>
+    <div class="details-content">
+      <p>A product-level assessment may include direct revenue and contribution; associated basket counts and average values; other-product revenue and contribution; inventory investment; avoidable assortment costs; and potential substitution opportunities.</p>
+      <div class="table-scroll"><table><caption>Illustrative specialty ingredient measures</caption><thead><tr><th scope="col">Measure</th><th scope="col">Illustrative result</th></tr></thead><tbody><tr><th scope="row">Annual direct revenue</th><td>$192</td></tr><tr><th scope="row">Annual direct contribution</th><td>$67.20</td></tr><tr><th scope="row">Associated baskets</th><td>24</td></tr><tr><th scope="row">Average basket value</th><td>$120</td></tr><tr><th scope="row">Other-product revenue per basket</th><td>$112</td></tr><tr><th scope="row">Associated total basket revenue</th><td>$2,880</td></tr><tr><th scope="row">Associated other-product revenue</th><td>$2,688</td></tr><tr><th scope="row">Associated other-product contribution at 40%</th><td>$1,075.20</td></tr><tr><th scope="row">Annual avoidable costs</th><td>$180</td></tr></tbody></table></div>
+      <p><strong>Associated Revenue Multiplier</strong> = associated other-product revenue ÷ direct product revenue. Here, $2,688 ÷ $192 = 14. This is a proposed descriptive screening measure for this case, not a standardized industry measure, incremental revenue estimate, or expected loss from discontinuation.</p>
+      <p>Do not sum associated revenue across products without correcting for overlapping transactions. The multiplier can be large for inexpensive or infrequently purchased products, so interpret it with basket counts, contribution, uncertainty, comparable products, and business context.</p>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>7. Investigating Every Individual Product</summary>
+    <div class="details-content">
+      <ol><li>Assemble and clean transaction-level data.</li><li>Create a product master table.</li><li>Aggregate sales revenue and direct contribution by product.</li><li>Calculate inventory investment and available operational cost measures.</li><li>Calculate product purchase frequencies.</li><li>Calculate pairwise co-occurrence using sparse matrices.</li><li>Calculate relevant association measures and associated other-product revenue.</li><li>Examine customer segments, seasonality, and substitution opportunities.</li><li>Identify review candidates and evaluate financial scenarios.</li><li>Conduct targeted managerial investigations or controlled tests.</li></ol>
+      <figure class="case-figure" aria-labelledby="figure-16-title">
+        <span class="figure-number">VISUAL 16</span><h3 class="figure-title" id="figure-16-title">Illustrative Product Assortment Dashboard</h3>
+        <p class="figure-description">All values are synthetic and shown only to demonstrate a screening workflow. Actions require managerial review.</p>
+        <div class="visual-mount" data-visual="assortment-dashboard"></div>
+        <details class="data-table-details"><summary>View the illustrative sample products</summary><div class="table-scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">Annual revenue</th><th scope="col">Direct contribution</th><th scope="col">Baskets</th><th scope="col">Associated other revenue</th><th scope="col">Multiplier</th><th scope="col">Avoidable costs</th><th scope="col">Potential action</th></tr></thead><tbody>
+          <tr><th scope="row">Specialty vanilla bean paste</th><td>$192</td><td>$67.20</td><td>24</td><td>$2,688</td><td>14×</td><td>$180</td><td>Investigate before removing</td></tr>
+          <tr><th scope="row">Premium bread flour</th><td>$16,800</td><td>$5,880</td><td>910</td><td>$22,100</td><td>1.32×</td><td>$420</td><td>Prioritize availability</td></tr>
+          <tr><th scope="row">Chocolate couverture</th><td>$12,300</td><td>$4,428</td><td>640</td><td>$17,600</td><td>1.43×</td><td>$260</td><td>Maintain and monitor</td></tr>
+          <tr><th scope="row">Decorating gel set</th><td>$860</td><td>$301</td><td>72</td><td>$1,040</td><td>1.21×</td><td>$95</td><td>Review with managers</td></tr>
+          <tr><th scope="row">Seasonal gift tin</th><td>$4,900</td><td>$1,764</td><td>370</td><td>$6,200</td><td>1.27×</td><td>$140</td><td>Check seasonality</td></tr>
+          <tr><th scope="row">Ceramic mixing bowl</th><td>$7,450</td><td>$2,607.50</td><td>440</td><td>$13,900</td><td>1.87×</td><td>$210</td><td>Protect or optimize</td></tr>
+          <tr><th scope="row">Specialty yeast culture</th><td>$540</td><td>$189</td><td>52</td><td>$480</td><td>0.89×</td><td>$165</td><td>Assess sourcing options</td></tr>
+          <tr><th scope="row">Vanilla sugar blend</th><td>$1,120</td><td>$392</td><td>98</td><td>$1,720</td><td>1.54×</td><td>$70</td><td>Review replenishment</td></tr>
+          <tr><th scope="row">Reusable piping bags</th><td>$2,250</td><td>$787.50</td><td>150</td><td>$3,670</td><td>1.63×</td><td>$90</td><td>Maintain and monitor</td></tr>
+          <tr><th scope="row">Limited-edition spice set</th><td>$680</td><td>$238</td><td>47</td><td>$950</td><td>1.40×</td><td>$110</td><td>Review with managers</td></tr>
+        </tbody></table></div></details>
+        <figcaption>The specialty ingredient retains the same $192 direct revenue, $67.20 contribution, 24 baskets, $2,688 associated other-product revenue, 14× descriptive multiplier, and $180 avoidable-cost assumption used above.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>8. Causal Analysis and Controlled Experiments</summary>
+    <div class="details-content">
+      <p>Market basket analysis identifies purchasing associations, not what would happen after product removal. Potential approaches include:</p>
+      <ul><li><strong>Historical stockout analysis:</strong> examine related-product sales during temporary unavailability, while accounting for demand spikes, promotions, and supply disruptions that may coincide with stockouts.</li><li><strong>Matched-store comparisons:</strong> compare stores with similar customers and operating environments but different product availability.</li><li><strong>Controlled product-removal tests:</strong> where practical, assign comparable stores or store-periods to retain or temporarily remove an item; consider sample size, test duration, substitution, and spillovers across stores.</li><li><strong>Difference-in-differences:</strong> compare changes in affected and comparison stores before and after a change; credible interpretation depends on comparable underlying trends without the intervention.</li><li><strong>Customer interviews:</strong> investigate whether availability influences store choice and satisfaction, recognizing stated intentions may differ from actual behavior.</li></ul>
+      <p>A responsible assortment decision combines statistical evidence, financial analysis, operational considerations, and managerial judgment. No single analytical technique answers every decision question.</p>
+    </div>
+  </details>
+  <details class="method-section">
+    <summary>9. Data Requirements</summary>
+    <div class="details-content">
+      <div class="table-scroll"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Example fields</th></tr></thead><tbody>
+        <tr><th scope="row">Transaction records</th><td>Transaction ID, date, store ID, product ID, quantity, selling price, discounts</td></tr>
+        <tr><th scope="row">Product master</th><td>Product ID, category, description, unit cost, supplier</td></tr>
+        <tr><th scope="row">Inventory records</th><td>On-hand quantity, inventory value, stockout history, replenishment lead time</td></tr>
+        <tr><th scope="row">Operational records</th><td>Purchasing effort, receiving effort, storage requirements, administration time</td></tr>
+        <tr><th scope="row">Customer records, if appropriate</th><td>Anonymized customer ID, visit frequency, purchasing history</td></tr>
+        <tr><th scope="row">Availability history</th><td>Stockout dates, assortment changes, store-level availability</td></tr>
+        <tr><th scope="row">Promotions</th><td>Promotion dates, prices, discounts, product combinations</td></tr>
+      </tbody></table></div>
+      <p>Check data quality, duplicate transactions, returns, missing values, product identifiers, availability history, and promotions. Customer-level personal information should not be collected or displayed through this website.</p>
+    </div>
+  </details>
+</section>
+
+<section class="article-references">
+  <h2>References and Further Reading</h2>
+  <p class="references-note">These sources provide methodological background. They are not sources for the fictional numerical data or the proposed consulting framework.</p>
+  <ol class="references">
+    <li>Agrawal, R., Imieliński, T., &amp; Swami, A. (1993). “Mining association rules between sets of items in large databases.” <em>Proceedings of the 1993 ACM SIGMOD International Conference on Management of Data</em>, 207–216. <a href="https://doi.org/10.1145/170035.170072" target="_blank" rel="noopener">https://doi.org/10.1145/170035.170072</a></li>
+    <li>Agrawal, R., &amp; Srikant, R. (1994). “Fast algorithms for mining association rules in large databases.” <em>Proceedings of the 20th International Conference on Very Large Data Bases</em>, 487–499. Morgan Kaufmann. <a href="https://www.vldb.org/conf/1994/P487.PDF" target="_blank" rel="noopener">https://www.vldb.org/conf/1994/P487.PDF</a></li>
+    <li>Han, J., Pei, J., &amp; Yin, Y. (2000). “Mining frequent patterns without candidate generation.” <em>Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data</em>, 1–12. <a href="https://doi.org/10.1145/342009.335372" target="_blank" rel="noopener">https://doi.org/10.1145/342009.335372</a></li>
+    <li>Zaki, M. J. (2000). “Scalable algorithms for association mining.” <em>IEEE Transactions on Knowledge and Data Engineering, 12</em>(3), 372–390. <a href="https://doi.org/10.1109/69.846291" target="_blank" rel="noopener">https://doi.org/10.1109/69.846291</a></li>
+    <li>Newman, M. (2018). <em>Networks</em> (2nd ed.). Oxford University Press. <a href="https://doi.org/10.1093/oso/9780198805090.001.0001" target="_blank" rel="noopener">https://doi.org/10.1093/oso/9780198805090.001.0001</a></li>
+    <li>Anderson, C. (2006). <em>The Long Tail: Why the Future of Business Is Selling Less of More</em>. Hyperion. <a href="https://portals.iucn.org/library/node/48463" target="_blank" rel="noopener">IUCN Library record</a></li>
+  </ol>
+</section>
+
+<section class="practical-resources">
+  <h2>Practical Resources</h2>
+  <p>Downloadable resources are not available yet. Future additions may include a product assortment workbook, a clearly labeled synthetic transaction dataset, a market basket analysis workbook, a calculator workbook, MATLAB network scripts, and an assessment checklist. No empty or nonfunctional download links are provided.</p>
+</section>
+
+<section class="consulting-connection">
+  <h2>Facing a Similar Business Challenge?</h2>
+  <p>Understanding which products create value requires more than identifying your best sellers. Business analytics can help reveal purchasing relationships, inventory investment, operational complexity, and opportunities for better managerial decisions.</p>
+  <p>Jimmy Chen Consulting focuses on practical applications of business analytics, operations management, and supply chain management to help organizations better understand their challenges and evaluate potential solutions.</p>
+  <p>If you are interested in exploring a similar business problem, feel free to reach out.</p>
+  <a class="button button--primary" href="/#contact">Request a consultation</a>
+</section>
+
+<p class="article-disclaimer"><em>This business case was inspired by professional experience in retail product assortment analysis. The business, individuals, circumstances, and numerical data are fictional and are presented solely for educational and illustrative purposes. The analyses and interactive tools demonstrate potential analytical approaches and should not be interpreted as guaranteed business outcomes. Illustrative photography was generated using OpenAI's image generation capabilities.</em></p>

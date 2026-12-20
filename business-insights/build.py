@@ -61,7 +61,19 @@ def render_footer() -> str:
 <footer class="site-footer"><div class="container">© 2026 Jimmy Chen Consulting. All rights reserved.</div></footer>"""
 
 
-def page_shell(title: str, description: str, content: str, *, page_class: str) -> str:
+def page_shell(
+    title: str,
+    description: str,
+    content: str,
+    *,
+    page_class: str,
+    extra_stylesheet: str = "",
+) -> str:
+    extra_stylesheet_html = (
+        f'  <link rel="stylesheet" href="{esc(extra_stylesheet)}">\n'
+        if extra_stylesheet
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -75,7 +87,7 @@ def page_shell(title: str, description: str, content: str, *, page_class: str) -
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/business-insights/insights.css">
-</head>
+{extra_stylesheet_html}</head>
 <body class="{esc(page_class)}">
 {render_header()}
 {content}
@@ -160,6 +172,14 @@ def render_section(block: dict[str, Any]) -> str:
 
 def render_article(article: dict[str, Any], articles_by_slug: dict[str, dict[str, Any]]) -> str:
     sections = "".join(render_section(section) for section in article.get("sections", []))
+    content_file = article.get("contentFile")
+    if content_file:
+        content_path = (HERE / content_file).resolve()
+        if not content_path.is_relative_to(HERE.resolve()):
+            raise ValueError(f"Article content must stay inside {HERE}: {content_file!r}")
+        if not content_path.is_file():
+            raise FileNotFoundError(f"Missing article content: {content_file}")
+        sections = content_path.read_text(encoding="utf-8")
     calculators = "".join(
         render_section({"type": "calculator", **calculator})
         for calculator in article.get("calculators", [])
@@ -207,11 +227,40 @@ def render_article(article: dict[str, Any], articles_by_slug: dict[str, dict[str
     if article.get("updatedDate"):
         metadata.append(f"Updated {esc(article['updatedDate'])}")
     metadata_html = (
-        f'<p class="article-metadata">{" · ".join(metadata)}</p>'
+        f'      <p class="article-metadata">{" · ".join(metadata)}</p>'
         if metadata
         else ""
     )
-    soon = '<p class="coming-soon"><strong>Full analysis coming soon.</strong></p>' if article.get("comingSoon", False) else ""
+    soon_html = (
+        '    <p class="coming-soon"><strong>Full analysis coming soon.</strong></p>'
+        if article.get("comingSoon", False)
+        else ""
+    )
+    article_open = '<article class="case-study">' if content_file else "<article>"
+    module_script = ""
+    module_path = article.get("module")
+    if module_path:
+        local_module = (ROOT / module_path.lstrip("/")).resolve()
+        if not local_module.is_relative_to(ROOT.resolve()) or not local_module.is_file():
+            raise FileNotFoundError(f"Missing or invalid article module: {module_path}")
+        module_script = f'<script type="module" src="{esc(module_path)}"></script>'
+    article_category = esc(article.get("articleCategory") or article["category"])
+    article_subtitle = esc(article.get("subtitle") or article["description"])
+    header_description = (
+        f'      <p class="article-description">{article_subtitle}</p>'
+        if content_file
+        else ""
+    )
+    header_extra_html = "\n".join(
+        item for item in (header_description, metadata_html) if item
+    )
+    if not content_file and not header_extra_html:
+        header_extra_html = "      "
+    image_description = (
+        ""
+        if content_file
+        else f'    <p class="article-description">{esc(article["description"])}</p>'
+    )
     widget_script = ""
     if "data-widget-module=" in sections + calculators:
         widget_script = """<script type="module">
@@ -225,24 +274,27 @@ def render_article(article: dict[str, Any], articles_by_slug: dict[str, dict[str
 </script>"""
     content = f"""<main class="article-main">
   <a class="back-link" href="/business-insights">← Business Insights</a>
-  <article>
+  {article_open}
     <header class="article-header">
-      <p class="article-category">{esc(article['category'])}</p>
+      <p class="article-category">{article_category}</p>
       <h1>{esc(article['title'])}</h1>
-      {metadata_html}
+{header_extra_html}
     </header>
     <img class="article-featured-image" src="{esc(article['image'])}" alt="{esc(article['imageAlt'])}" width="1672" height="941" fetchpriority="high">
-    <p class="article-description">{esc(article['description'])}</p>
-    {soon}
+{image_description}
+{soon_html}
     <div class="article-content">{sections}{calculators}{downloads}{references_html}{acknowledgments_html}{related_html}</div>
   </article>
 </main>
 {widget_script}"""
+    if module_script:
+        content = content.replace("</main>", f"</main>\n{module_script}", 1)
     return page_shell(
         f"{article['title']} | Business Insights | Jimmy Chen Consulting",
         article["description"],
         content,
         page_class="insight-article",
+        extra_stylesheet=article.get("stylesheet", ""),
     )
 
 
